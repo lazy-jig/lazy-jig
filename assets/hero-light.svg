@@ -48,7 +48,7 @@
   <!-- Name & tagline -->
   <text x="116" y="121" class="f-sans" font-size="30" font-weight="700" fill="#141413" letter-spacing="-0.6">行行</text>
   <text x="188" y="120" class="f-mono" font-size="15" fill="#78756E">/ lazy-jig</text>
-  <text x="116" y="149" class="f-sans" font-size="15" fill="#464540">不想上班，所以把重复的事都交给自动化。</text>
+  <text x="116" y="149" class="f-sans" font-size="15" fill="#464540">不想上班</text>
 
   <!-- Bottom hairline & focus pills -->
   <line x1="44" y1="176" x2="816" y2="176" stroke="#EAE7E0"/>
