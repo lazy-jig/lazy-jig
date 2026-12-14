@@ -1,0 +1,58 @@
+<svg width="860" height="240" viewBox="0 0 860 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="lazy-jig · 行行">
+  <defs>
+    <pattern id="dot-dark" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#F3F2EE" fill-opacity="0.1"/>
+    </pattern>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      @keyframes starPulse {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        42% { transform: rotate(90deg) scale(1.1); }
+        56% { transform: rotate(90deg) scale(0.95); }
+        70% { transform: rotate(90deg) scale(1); }
+      }
+      .star-anim {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: starPulse 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .star-anim { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer obsidian frame -->
+  <rect x="0.5" y="0.5" width="859" height="239" rx="18" fill="#111110" stroke="#2A2926"/>
+  <rect x="1" y="1" width="858" height="238" rx="17.5" fill="url(#dot-dark)"/>
+
+  <!-- Inner hairline frame -->
+  <rect x="16.5" y="16.5" width="827" height="207" rx="12" fill="#181816" fill-opacity="0.88" stroke="#2D2C28"/>
+
+  <!-- Top meta bar -->
+  <text x="44" y="52" class="f-mono" font-size="11.5" fill="#9A978F" letter-spacing="1.8">PROFILE · EDITION 2026</text>
+  <rect x="708" y="36" width="108" height="24" rx="12" fill="#F3F2EE"/>
+  <text x="762" y="52" text-anchor="middle" class="f-mono" font-size="11" fill="#111110" font-weight="600" letter-spacing="0.8">@lazy-jig</text>
+
+  <line x1="44" y1="70" x2="816" y2="70" stroke="#282724"/>
+
+  <!-- Animated 4-point star emblem -->
+  <g transform="translate(44, 96)">
+    <rect x="0" y="0" width="54" height="54" rx="14" fill="#F3F2EE"/>
+    <g class="star-anim">
+      <path d="M27 11 C28.2 21.5 32.5 25.8 43 27 C32.5 28.2 28.2 32.5 27 43 C25.8 32.5 21.5 28.2 11 27 C21.5 25.8 25.8 21.5 27 11 Z" fill="#111110"/>
+    </g>
+  </g>
+
+  <!-- Name & tagline -->
+  <text x="116" y="121" class="f-sans" font-size="30" font-weight="700" fill="#F3F2EE" letter-spacing="-0.6">行行</text>
+  <text x="188" y="120" class="f-mono" font-size="15" fill="#9A978F">/ lazy-jig</text>
+  <text x="116" y="149" class="f-sans" font-size="15" fill="#C4C1B8">不想上班，所以把重复的事都交给自动化。</text>
+
+  <!-- Bottom hairline & focus pills -->
+  <line x1="44" y1="176" x2="816" y2="176" stroke="#282724"/>
+  <text x="44" y="201" class="f-mono" font-size="11.5" fill="#9A978F">BUILDING</text>
+  <text x="118" y="201" class="f-sans" font-size="12.5" fill="#F3F2EE" font-weight="500">音乐工具 · 自动化工作流 · 独立 Web 应用</text>
+  <text x="816" y="201" text-anchor="end" class="f-mono" font-size="11.5" fill="#9A978F">LESS NOISE, MORE CRAFT</text>
+</svg>
