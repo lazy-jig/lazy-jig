@@ -52,4 +52,4 @@
 ### Now
 
 - 持续打磨 [netease-apple-sync](https://github.com/lazy-jig/netease-apple-sync) 的跨区曲库匹配引擎与自动化体验
-- 偶尔写点顺手的小工具，能脚本解决的事绝不手动点第二次
+- 偶尔写点顺手的小工具
