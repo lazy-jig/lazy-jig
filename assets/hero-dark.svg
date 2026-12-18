@@ -1,58 +1,437 @@
 <svg width="860" height="240" viewBox="0 0 860 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="lazy-jig · 行行">
   <defs>
-    <pattern id="dot-dark" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#F3F2EE" fill-opacity="0.1"/>
-    </pattern>
+    <!-- Deep cinematic obsidian night-sky gradient -->
+    <linearGradient id="sky-bg" x1="0" y1="0" x2="860" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070A"/>
+      <stop offset="52%" stop-color="#0B0D12"/>
+      <stop offset="100%" stop-color="#11141C"/>
+    </linearGradient>
+
+    <!-- Atmospheric moonlight bloom around the star's sky sector -->
+    <radialGradient id="sky-bloom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(708 102) rotate(165) scale(520 220)">
+      <stop offset="0%" stop-color="#E6ECF8" stop-opacity="0.14"/>
+      <stop offset="34%" stop-color="#B9C4D8" stop-opacity="0.055"/>
+      <stop offset="72%" stop-color="#7E8AA0" stop-opacity="0.015"/>
+      <stop offset="100%" stop-color="#06070A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft cinema edge vignette -->
+    <radialGradient id="sky-vignette" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.52"/>
+    </radialGradient>
+
+    <!-- Gaussian blur filters for volumetric light, nebula & bokeh sparks -->
+    <filter id="nebula-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="plume-soft" x="-25%" y="-140%" width="150%" height="380%">
+      <feGaussianBlur stdDeviation="7.5"/>
+    </filter>
+    <filter id="plume-mid" x="-20%" y="-120%" width="140%" height="340%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <filter id="corona-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+    <filter id="spark-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+
+    <clipPath id="card-clip">
+      <rect x="1" y="1" width="858" height="238" rx="17.5"/>
+    </clipPath>
+
+    <!-- Volumetric comet wake gradients -->
+    <linearGradient id="plume-outer-grad" x1="-395" y1="0" x2="10" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCE4F5" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#DCE4F5" stop-opacity="0.07"/>
+      <stop offset="72%" stop-color="#EEF2FB" stop-opacity="0.26"/>
+      <stop offset="94%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="plume-mid-grad" x1="-335" y1="0" x2="6" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4EAF7" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#E4EAF7" stop-opacity="0.18"/>
+      <stop offset="78%" stop-color="#F6F8FD" stop-opacity="0.62"/>
+      <stop offset="98%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="blade-core-grad" x1="-285" y1="0" x2="-2" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#DCE4F5" stop-opacity="0.25"/>
+      <stop offset="78%" stop-color="#F7F9FF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+
+    <linearGradient id="filament-grad" x1="-320" y1="0" x2="-12" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#E8EEF9" stop-opacity="0.55"/>
+      <stop offset="90%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="mini-plume-grad" x1="-135" y1="0" x2="-2" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6ECF8" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#E6ECF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.68"/>
+    </linearGradient>
+
+    <!-- Anamorphic optical flare gradients -->
+    <linearGradient id="flare-h" x1="-68" y1="0" x2="68" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="36%" stop-color="#E6ECF8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="64%" stop-color="#E6ECF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="flare-v" x1="0" y1="-64" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="36%" stop-color="#E6ECF8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="64%" stop-color="#E6ECF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Wide radial eclipse aura -->
+    <radialGradient id="eclipse-aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) scale(78)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="34%" stop-color="#D8E2F4" stop-opacity="0.13"/>
+      <stop offset="68%" stop-color="#9BA8C2" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#06070A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 3D Faceted Obsidian Gemstone Gradients -->
+    <linearGradient id="facet-tl" x1="-26" y1="-34" x2="4" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D323E"/>
+      <stop offset="55%" stop-color="#12141A"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="facet-tr" x1="26" y1="-34" x2="-4" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090A0E"/>
+      <stop offset="100%" stop-color="#030305"/>
+    </linearGradient>
+    <linearGradient id="facet-bl" x1="-26" y1="34" x2="6" y2="-4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1D25"/>
+      <stop offset="100%" stop-color="#060709"/>
+    </linearGradient>
+    <linearGradient id="facet-br" x1="28" y1="34" x2="-4" y2="-4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#101218"/>
+      <stop offset="100%" stop-color="#040507"/>
+    </linearGradient>
+
+    <!-- Directional cold-silver eclipse rim (brightest on flight leading edge) -->
+    <linearGradient id="obsidian-rim" x1="-34" y1="22" x2="34" y2="-28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B8494" stop-opacity="0.55"/>
+      <stop offset="48%" stop-color="#DDE4F2" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+
+    <!-- Seamless starfield tile (460px wide) -->
+    <g id="far-stars-tile">
+      <circle cx="24" cy="28" r="0.75" fill="#DCE4F5" opacity="0.28"/>
+      <circle cx="66" cy="112" r="0.65" fill="#FFFFFF" opacity="0.22"/>
+      <circle cx="94" cy="54" r="0.85" fill="#DCE4F5" opacity="0.34"/>
+      <circle cx="132" cy="168" r="0.7" fill="#FFFFFF" opacity="0.20"/>
+      <circle cx="164" cy="34" r="0.65" fill="#DCE4F5" opacity="0.25"/>
+      <circle cx="204" cy="96" r="0.8" fill="#FFFFFF" opacity="0.30"/>
+      <circle cx="238" cy="196" r="0.7" fill="#DCE4F5" opacity="0.22"/>
+      <circle cx="272" cy="46" r="0.9" fill="#FFFFFF" opacity="0.36"/>
+      <circle cx="312" cy="142" r="0.65" fill="#DCE4F5" opacity="0.24"/>
+      <circle cx="348" cy="76" r="0.75" fill="#FFFFFF" opacity="0.28"/>
+      <circle cx="386" cy="204" r="0.8" fill="#DCE4F5" opacity="0.26"/>
+      <circle cx="426" cy="36" r="0.7" fill="#FFFFFF" opacity="0.32"/>
+      <circle cx="448" cy="128" r="0.65" fill="#DCE4F5" opacity="0.22"/>
+    </g>
+
+    <g id="mid-stars-tile">
+      <circle cx="38" cy="74" r="1.15" fill="#FFFFFF" opacity="0.48"/>
+      <circle cx="118" cy="134" r="1.0" fill="#DCE4F5" opacity="0.38"/>
+      <circle cx="188" cy="44" r="1.25" fill="#FFFFFF" opacity="0.54"/>
+      <circle cx="256" cy="164" r="0.95" fill="#DCE4F5" opacity="0.36"/>
+      <circle cx="328" cy="62" r="1.1" fill="#FFFFFF" opacity="0.46"/>
+      <circle cx="404" cy="152" r="1.2" fill="#DCE4F5" opacity="0.42"/>
+      <circle cx="442" cy="86" r="0.95" fill="#FFFFFF" opacity="0.40"/>
+    </g>
+
+    <g id="near-streaks-tile">
+      <line x1="50" y1="42" x2="62" y2="42" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.26"/>
+      <line x1="196" y1="184" x2="212" y2="184" stroke="#DCE4F5" stroke-width="0.85" stroke-linecap="round" opacity="0.22"/>
+      <line x1="342" y1="118" x2="352" y2="118" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" opacity="0.24"/>
+      <line x1="422" y1="54" x2="432" y2="54" stroke="#DCE4F5" stroke-width="0.75" stroke-linecap="round" opacity="0.20"/>
+    </g>
+
     <style>
       .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
       .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      /* Infinite seamless parallax starfield scrolling */
+      @keyframes scrollSpace {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-460px); }
+      }
+      .sky-far { animation: scrollSpace 22s linear infinite; }
+      .sky-mid { animation: scrollSpace 12.5s linear infinite; }
+      .sky-near { animation: scrollSpace 5.8s linear infinite; }
+
+      /* Non-harmonic compound weightless star flight */
+      @keyframes hoverX {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(5px); }
+      }
+      @keyframes hoverY {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4.5px); }
+      }
       @keyframes starPulse {
-        0%, 100% { transform: rotate(0deg) scale(1); }
-        42% { transform: rotate(90deg) scale(1.1); }
-        56% { transform: rotate(90deg) scale(0.95); }
-        70% { transform: rotate(90deg) scale(1); }
+        0%, 100% { transform: scale(1) rotate(0deg); }
+        46% { transform: scale(1.045) rotate(1.4deg); }
+        74% { transform: scale(0.988) rotate(-0.8deg); }
       }
-      .star-anim {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: starPulse 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      @keyframes coronaPulse {
+        0%, 100% { opacity: 0.72; transform: scale(0.95); }
+        46% { opacity: 1; transform: scale(1.12); }
       }
+      @keyframes flarePulse {
+        0%, 100% { opacity: 0.56; transform: scale(0.92); }
+        46% { opacity: 0.96; transform: scale(1.08); }
+      }
+      @keyframes plumeBreath {
+        0%, 100% { transform: scaleX(1); opacity: 0.95; }
+        50% { transform: scaleX(0.93); opacity: 0.76; }
+      }
+      @keyframes flowDash {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: 260; }
+      }
+      @keyframes miniCruise {
+        0%, 100% { transform: translate(0px, 0px) scale(0.93); opacity: 0.78; }
+        50% { transform: translate(3.5px, -3.5px) scale(1.08); opacity: 1; }
+      }
+
+      /* Multi-depth cascading stardust particles */
+      @keyframes sparkFar {
+        0% { transform: translate(0px, 0px) scale(0.8); opacity: 0; }
+        12% { opacity: 0.92; }
+        45% { opacity: 0.55; }
+        82% { opacity: 0.18; }
+        100% { transform: translate(-290px, 14px) scale(0.15); opacity: 0; }
+      }
+      @keyframes sparkMidUp {
+        0% { transform: translate(0px, 0px) scale(0.9); opacity: 0; }
+        14% { opacity: 0.85; }
+        55% { opacity: 0.42; }
+        100% { transform: translate(-215px, -16px) scale(0.18); opacity: 0; }
+      }
+      @keyframes sparkMidDown {
+        0% { transform: translate(0px, 0px) scale(0.9); opacity: 0; }
+        14% { opacity: 0.82; }
+        55% { opacity: 0.40; }
+        100% { transform: translate(-230px, 22px) scale(0.18); opacity: 0; }
+      }
+      @keyframes bokehDrift {
+        0% { transform: translate(0px, 0px) scale(0.7); opacity: 0; }
+        18% { opacity: 0.65; }
+        70% { opacity: 0.22; }
+        100% { transform: translate(-185px, 9px) scale(0.25); opacity: 0; }
+      }
+      @keyframes shardPeelUp {
+        0% { transform: translate(0px, 0px) rotate(0deg) scale(0.7); opacity: 0; }
+        16% { opacity: 0.9; }
+        68% { opacity: 0.32; }
+        100% { transform: translate(-225px, -20px) rotate(-38deg) scale(0.2); opacity: 0; }
+      }
+      @keyframes shardPeelDown {
+        0% { transform: translate(0px, 0px) rotate(0deg) scale(0.7); opacity: 0; }
+        16% { opacity: 0.86; }
+        68% { opacity: 0.30; }
+        100% { transform: translate(-205px, 22px) rotate(34deg) scale(0.2); opacity: 0; }
+      }
+
+      .rig-x { animation: hoverX 7.4s ease-in-out infinite; }
+      .rig-y { animation: hoverY 4.8s ease-in-out infinite; }
+      .star-crystal { transform-origin: 0px 0px; animation: starPulse 5.4s ease-in-out infinite; }
+      .corona-ring { transform-origin: 0px 0px; animation: coronaPulse 5.4s ease-in-out infinite; }
+      .lens-flare { transform-origin: 0px 0px; animation: flarePulse 4.1s ease-in-out infinite; }
+      .plume-group { transform-origin: 0px 0px; animation: plumeBreath 4.2s ease-in-out infinite; }
+      .mini-rig { transform-origin: 0px 0px; animation: miniCruise 5.2s ease-in-out -1.7s infinite; }
+
+      .fl-1 { stroke-dasharray: 64 196; animation: flowDash 2.6s linear infinite; }
+      .fl-2 { stroke-dasharray: 38 222; animation: flowDash 3.4s linear -1.2s infinite; }
+      .fl-3 { stroke-dasharray: 28 232; animation: flowDash 4.0s linear -2.5s infinite; }
+
+      /* Staggered particle delays for lush continuous stream */
+      .sp01 { animation: sparkFar 2.6s cubic-bezier(0.2, 0, 0.45, 1) -0.15s infinite; }
+      .sp02 { animation: sparkMidUp 3.1s cubic-bezier(0.2, 0, 0.45, 1) -0.75s infinite; }
+      .sp03 { animation: sparkMidDown 2.9s cubic-bezier(0.2, 0, 0.45, 1) -1.35s infinite; }
+      .sp04 { animation: sparkFar 3.4s cubic-bezier(0.2, 0, 0.45, 1) -1.95s infinite; }
+      .sp05 { animation: sparkMidUp 2.7s cubic-bezier(0.2, 0, 0.45, 1) -2.45s infinite; }
+      .sp06 { animation: sparkMidDown 3.5s cubic-bezier(0.2, 0, 0.45, 1) -0.45s infinite; }
+      .sp07 { animation: sparkFar 3.0s cubic-bezier(0.2, 0, 0.45, 1) -1.10s infinite; }
+      .sp08 { animation: sparkMidUp 3.8s cubic-bezier(0.2, 0, 0.45, 1) -2.85s infinite; }
+      .sp09 { animation: sparkMidDown 3.2s cubic-bezier(0.2, 0, 0.45, 1) -1.70s infinite; }
+      .sp10 { animation: sparkFar 2.8s cubic-bezier(0.2, 0, 0.45, 1) -2.20s infinite; }
+      .sp11 { animation: sparkMidUp 3.3s cubic-bezier(0.2, 0, 0.45, 1) -0.95s infinite; }
+      .sp12 { animation: sparkMidDown 3.7s cubic-bezier(0.2, 0, 0.45, 1) -2.60s infinite; }
+
+      .bk01 { animation: bokehDrift 3.6s ease-out -0.5s infinite; }
+      .bk02 { animation: bokehDrift 4.2s ease-out -1.8s infinite; }
+      .bk03 { animation: bokehDrift 3.9s ease-out -2.9s infinite; }
+      .bk04 { animation: bokehDrift 4.5s ease-out -1.1s infinite; }
+
+      .sh01 { animation: shardPeelUp 3.7s linear -0.35s infinite; }
+      .sh02 { animation: shardPeelDown 4.1s linear -1.65s infinite; }
+      .sh03 { animation: shardPeelUp 4.5s linear -2.75s infinite; }
+      .sh04 { animation: shardPeelDown 3.9s linear -3.15s infinite; }
+
       @media (prefers-reduced-motion: reduce) {
-        .star-anim { animation: none; }
+        .sky-far, .sky-mid, .sky-near, .rig-x, .rig-y, .star-crystal, .corona-ring,
+        .lens-flare, .plume-group, .mini-rig, .fl-1, .fl-2, .fl-3,
+        .sp01, .sp02, .sp03, .sp04, .sp05, .sp06, .sp07, .sp08, .sp09, .sp10, .sp11, .sp12,
+        .bk01, .bk02, .bk03, .bk04, .sh01, .sh02, .sh03, .sh04 {
+          animation: none;
+        }
       }
     </style>
   </defs>
 
-  <!-- Outer obsidian frame -->
-  <rect x="0.5" y="0.5" width="859" height="239" rx="18" fill="#111110" stroke="#2A2926"/>
-  <rect x="1" y="1" width="858" height="238" rx="17.5" fill="url(#dot-dark)"/>
+  <!-- Outer frame -->
+  <rect x="0.5" y="0.5" width="859" height="239" rx="18" fill="url(#sky-bg)" stroke="#23262E"/>
 
-  <!-- Inner hairline frame -->
-  <rect x="16.5" y="16.5" width="827" height="207" rx="12" fill="#181816" fill-opacity="0.88" stroke="#2D2C28"/>
+  <g clip-path="url(#card-clip)">
+    <!-- Atmospheric lunar bloom & soft monochrome nebula clouds -->
+    <rect x="1" y="1" width="858" height="238" fill="url(#sky-bloom)"/>
+    <ellipse cx="645" cy="112" rx="235" ry="62" transform="rotate(-11 645 112)" fill="#D8E2F4" fill-opacity="0.045" filter="url(#nebula-blur)"/>
+    <ellipse cx="450" cy="156" rx="190" ry="44" transform="rotate(-11 450 156)" fill="#B6C2D9" fill-opacity="0.028" filter="url(#nebula-blur)"/>
 
-  <!-- Top meta bar -->
-  <text x="44" y="52" class="f-mono" font-size="11.5" fill="#9A978F" letter-spacing="1.8">PROFILE · EDITION 2026</text>
-  <rect x="708" y="36" width="108" height="24" rx="12" fill="#F3F2EE"/>
-  <text x="762" y="52" text-anchor="middle" class="f-mono" font-size="11" fill="#111110" font-weight="600" letter-spacing="0.8">@lazy-jig</text>
+    <!-- Three-layer seamless parallax starfield gliding along -11 deg flight axis -->
+    <g transform="translate(430, 120) rotate(-11) translate(-460, -110)">
+      <g class="sky-far">
+        <use href="#far-stars-tile" x="0" y="0"/>
+        <use href="#far-stars-tile" x="460" y="0"/>
+        <use href="#far-stars-tile" x="920" y="0"/>
+      </g>
+      <g class="sky-mid">
+        <use href="#mid-stars-tile" x="0" y="0"/>
+        <use href="#mid-stars-tile" x="460" y="0"/>
+        <use href="#mid-stars-tile" x="920" y="0"/>
+      </g>
+      <g class="sky-near">
+        <use href="#near-streaks-tile" x="0" y="0"/>
+        <use href="#near-streaks-tile" x="460" y="0"/>
+        <use href="#near-streaks-tile" x="920" y="0"/>
+      </g>
+    </g>
 
-  <line x1="44" y1="70" x2="816" y2="70" stroke="#282724"/>
+    <!-- Cinema edge vignette -->
+    <rect x="1" y="1" width="858" height="238" fill="url(#sky-vignette)"/>
 
-  <!-- Animated 4-point star emblem -->
-  <g transform="translate(44, 96)">
-    <rect x="0" y="0" width="54" height="54" rx="14" fill="#F3F2EE"/>
-    <g class="star-anim">
-      <path d="M27 11 C28.2 21.5 32.5 25.8 43 27 C32.5 28.2 28.2 32.5 27 43 C25.8 32.5 21.5 28.2 11 27 C21.5 25.8 25.8 21.5 27 11 Z" fill="#111110"/>
+    <!-- Hero Obsidian Eclipse Star System anchored right, slicing at -11 deg -->
+    <g transform="translate(716, 102) rotate(-11)">
+      <g class="rig-x">
+        <g class="rig-y">
+          <!-- Volumetric 3-layer comet wake -->
+          <g class="plume-group">
+            <!-- Outer atmospheric mist plume -->
+            <path d="M 4 -17 Q -145 -8 -390 16 Q -145 10 4 17 Z" fill="url(#plume-outer-grad)" filter="url(#plume-soft)"/>
+            <!-- Mid luminous plasma ribbon -->
+            <path d="M 2 -6.5 Q -130 -2.4 -330 12.5 Q -130 3.6 2 6.5 Z" fill="url(#plume-mid-grad)" filter="url(#plume-mid)"/>
+            <!-- Crisp razor-sharp slicing blade core -->
+            <path d="M -2 -1.7 Q -118 -0.4 -282 10 Q -118 1.2 -2 1.7 Z" fill="url(#blade-core-grad)"/>
+          </g>
+
+          <!-- Flowing energy light threads inside & flanking the wake -->
+          <path d="M -14 -1.2 Q -135 1 -316 12.5" stroke="url(#filament-grad)" stroke-width="1.15" stroke-linecap="round" fill="none" class="fl-1"/>
+          <path d="M -20 -15 Q -135 -12 -266 -1.5" stroke="url(#filament-grad)" stroke-width="0.9" stroke-linecap="round" fill="none" class="fl-2"/>
+          <path d="M -22 15.5 Q -135 18 -254 27.5" stroke="url(#filament-grad)" stroke-width="0.85" stroke-linecap="round" fill="none" class="fl-3"/>
+
+          <!-- Soft out-of-focus bokeh ember orbs -->
+          <g filter="url(#spark-glow)">
+            <g transform="translate(-16, -9)"><circle cx="0" cy="0" r="2.7" fill="#FFFFFF" class="bk01"/></g>
+            <g transform="translate(-26, 11)"><circle cx="0" cy="0" r="2.3" fill="#DCE4F5" class="bk02"/></g>
+            <g transform="translate(-32, -17)"><circle cx="0" cy="0" r="2.0" fill="#FFFFFF" class="bk03"/></g>
+            <g transform="translate(-22, 18)"><circle cx="0" cy="0" r="2.1" fill="#DCE4F5" class="bk04"/></g>
+          </g>
+
+          <!-- 12 crisp cascading stardust sparks -->
+          <g transform="translate(-12, -5)"><circle cx="0" cy="0" r="1.75" fill="#FFFFFF" class="sp01"/></g>
+          <g transform="translate(-18, -14)"><circle cx="0" cy="0" r="1.45" fill="#EEF2FB" class="sp02"/></g>
+          <g transform="translate(-16, 8)"><circle cx="0" cy="0" r="1.6" fill="#FFFFFF" class="sp03"/></g>
+          <g transform="translate(-24, 2)"><circle cx="0" cy="0" r="1.25" fill="#DCE4F5" class="sp04"/></g>
+          <g transform="translate(-22, -21)"><circle cx="0" cy="0" r="1.15" fill="#FFFFFF" class="sp05"/></g>
+          <g transform="translate(-20, 17)"><circle cx="0" cy="0" r="1.35" fill="#EEF2FB" class="sp06"/></g>
+          <g transform="translate(-30, -3)"><circle cx="0" cy="0" r="1.1" fill="#FFFFFF" class="sp07"/></g>
+          <g transform="translate(-28, -11)"><circle cx="0" cy="0" r="0.95" fill="#DCE4F5" class="sp08"/></g>
+          <g transform="translate(-34, 12)"><circle cx="0" cy="0" r="1.2" fill="#FFFFFF" class="sp09"/></g>
+          <g transform="translate(-14, 1)"><circle cx="0" cy="0" r="1.4" fill="#FFFFFF" class="sp10"/></g>
+          <g transform="translate(-38, -7)"><circle cx="0" cy="0" r="0.95" fill="#EEF2FB" class="sp11"/></g>
+          <g transform="translate(-26, 22)"><circle cx="0" cy="0" r="1.05" fill="#DCE4F5" class="sp12"/></g>
+
+          <!-- 4 delicate micro 4-point star shards peeling off the wake -->
+          <g transform="translate(-24, -22)">
+            <path d="M 0 -5.6 C 0.6 -2.0 1.7 -0.6 4.6 0 C 1.7 0.6 0.6 2.0 0 5.6 C -0.6 2.0 -1.7 0.6 -4.6 0 C -1.7 -0.6 -0.6 -2.0 0 -5.6 Z" fill="#FFFFFF" class="sh01"/>
+          </g>
+          <g transform="translate(-28, 23)">
+            <path d="M 0 -4.8 C 0.5 -1.7 1.4 -0.5 3.9 0 C 1.4 0.5 0.5 1.7 0 4.8 C -0.5 1.7 -1.4 0.5 -3.9 0 C -1.4 -0.5 -0.5 -1.7 0 -4.8 Z" fill="#EEF2FB" class="sh02"/>
+          </g>
+          <g transform="translate(-44, -14)">
+            <path d="M 0 -3.8 C 0.4 -1.3 1.1 -0.4 3.1 0 C 1.1 0.4 0.4 1.3 0 3.8 C -0.4 1.3 -1.1 0.4 -3.1 0 C -1.1 -0.4 -0.4 -1.3 0 -3.8 Z" fill="#FFFFFF" class="sh03"/>
+          </g>
+          <g transform="translate(-40, 15)">
+            <path d="M 0 -3.5 C 0.35 -1.2 1.0 -0.35 2.8 0 C 1.0 0.35 0.35 1.2 0 3.5 C -0.35 1.2 -1.0 0.35 -2.8 0 C -1.0 -0.35 -0.35 -1.2 0 -3.5 Z" fill="#DCE4F5" class="sh04"/>
+          </g>
+
+          <!-- Companion Mini Obsidian Star (Star B) -->
+          <g transform="translate(-72, -46)">
+            <g class="mini-rig">
+              <path d="M -2 -2.6 Q -56 -0.8 -132 4.5 Q -56 1.2 -2 2.6 Z" fill="url(#mini-plume-grad)" filter="url(#plume-mid)"/>
+              <path d="M -2 -0.8 Q -48 -0.2 -106 3.5 Q -48 0.5 -2 0.8 Z" fill="url(#mini-plume-grad)"/>
+              <g transform="rotate(7)">
+                <path d="M 0 -13 C 1.1 -4.6 3.8 -1.1 10.8 0 C 3.8 1.1 1.1 4.6 0 13 C -1.1 4.6 -3.8 1.1 -10.8 0 C -3.8 -1.1 -1.1 -4.6 0 -13 Z" fill="#FFFFFF" fill-opacity="0.55" filter="url(#spark-glow)"/>
+                <path d="M 0 -12.5 C 1.05 -4.4 3.6 -1.05 10.2 0 C 3.6 1.05 1.05 4.4 0 12.5 C -1.05 4.4 -3.6 1.05 -10.2 0 C -3.6 -1.05 -1.05 -4.4 0 -12.5 Z" fill="#07080B" stroke="#F0F4FC" stroke-width="1.05" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- HERO CENTERPIECE: Sculpted 3D Faceted Obsidian Eclipse 4-Point Star (82px tall) -->
+          <g transform="rotate(6)">
+            <!-- Wide breathing moonlight aura -->
+            <circle cx="0" cy="0" r="78" fill="url(#eclipse-aura)" class="corona-ring"/>
+
+            <!-- Anamorphic optical starlight cross-flare -->
+            <g class="lens-flare">
+              <rect x="-68" y="-0.65" width="136" height="1.3" fill="url(#flare-h)"/>
+              <rect x="-0.65" y="-64" width="1.3" height="128" fill="url(#flare-v)"/>
+            </g>
+
+            <!-- Eclipsing corona light leaking fiercely behind the black star -->
+            <g class="corona-ring">
+              <path d="M 0 -43 C 3.8 -15.4 13.0 -3.8 36.0 0 C 13.0 3.8 3.8 15.4 0 43 C -3.8 15.4 -13.0 3.8 -36.0 0 C -13.0 -3.8 -3.8 -15.4 0 -43 Z" fill="#FFFFFF" fill-opacity="0.72" filter="url(#corona-glow)"/>
+            </g>
+
+            <!-- Solid 3D faceted obsidian crystal body -->
+            <g class="star-crystal">
+              <!-- Outer pitch-black silhouette -->
+              <path d="M 0 -41 C 3.4 -14.6 12.2 -3.4 34 0 C 12.2 3.4 3.4 14.6 0 41 C -3.4 14.6 -12.2 3.4 -34 0 C -12.2 -3.4 -3.4 -14.6 0 -41 Z" fill="#050608"/>
+              <!-- 4 sculptural crystal facets meeting at center spine -->
+              <path d="M 0 0 L 0 -41 C -3.4 -14.6 -12.2 -3.4 -34 0 Z" fill="url(#facet-tl)"/>
+              <path d="M 0 0 L 0 -41 C 3.4 -14.6 12.2 -3.4 34 0 Z" fill="url(#facet-tr)"/>
+              <path d="M 0 0 L 0 41 C -3.4 14.6 -12.2 3.4 -34 0 Z" fill="url(#facet-bl)"/>
+              <path d="M 0 0 L 0 41 C 3.4 14.6 12.2 3.4 34 0 Z" fill="url(#facet-br)"/>
+              <!-- Whisper-thin internal crystal ridge sheen -->
+              <path d="M 0 -37 L 0 37 M -30 0 L 30 0" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="0.6"/>
+              <!-- Crisp directional silver-white eclipse rim -->
+              <path d="M 0 -41 C 3.4 -14.6 12.2 -3.4 34 0 C 12.2 3.4 3.4 14.6 0 41 C -3.4 14.6 -12.2 3.4 -34 0 C -12.2 -3.4 -3.4 -14.6 0 -41 Z" fill="none" stroke="url(#obsidian-rim)" stroke-width="1.35" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+      </g>
     </g>
   </g>
 
-  <!-- Name & tagline -->
-  <text x="116" y="121" class="f-sans" font-size="30" font-weight="700" fill="#F3F2EE" letter-spacing="-0.6">行行</text>
-  <text x="188" y="120" class="f-mono" font-size="15" fill="#9A978F">/ lazy-jig</text>
-  <text x="116" y="149" class="f-sans" font-size="15" fill="#C4C1B8">不想上班</text>
-
-  <!-- Bottom hairline & focus pills -->
-  <line x1="44" y1="176" x2="816" y2="176" stroke="#282724"/>
-  <text x="44" y="201" class="f-mono" font-size="11.5" fill="#9A978F">BUILDING</text>
-  <text x="118" y="201" class="f-sans" font-size="12.5" fill="#F3F2EE" font-weight="500">音乐工具 · 自动化工作流 · 独立 Web 应用</text>
-  <text x="816" y="201" text-anchor="end" class="f-mono" font-size="11.5" fill="#9A978F">LESS NOISE, MORE CRAFT</text>
+  <!-- Bottom-left ultra-restrained poster signature: ID + Chinese name only -->
+  <text x="44" y="176" class="f-mono" font-size="25" font-weight="600" fill="#F3F5FA" letter-spacing="-0.6">lazy-jig</text>
+  <text x="45" y="199" class="f-sans" font-size="13" fill="#8B92A0" letter-spacing="1.6">行行</text>
 </svg>
