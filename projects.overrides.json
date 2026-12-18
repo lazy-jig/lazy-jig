@@ -1,0 +1,7 @@
+{
+  "netease-apple-sync": {
+    "line1": "自托管的网易云音乐 → Apple Music 每日推荐与歌单同步服务，配好即忘。",
+    "line2": "支持 v5 跨区 ISRC 引擎、任意歌单迁移、可视化定时调度与 4 种保留整理策略。",
+    "tags": ["v5 跨区 ISRC", "任意歌单迁移", "定时调度", "Node.js 20+", "Docker"]
+  }
+}

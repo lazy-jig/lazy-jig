@@ -8,17 +8,29 @@
 
 <br />
 
-### Featured Project
+### Projects
+
+<!-- PROJECTS:START -->
+<p align="center">
+  <a href="https://github.com/lazy-jig/wechat-ilink-muse-bridge-hardened">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/repos/wechat-ilink-muse-bridge-hardened-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/repos/wechat-ilink-muse-bridge-hardened-light.svg" />
+      <img alt="wechat-ilink-muse-bridge-hardened" src="./assets/repos/wechat-ilink-muse-bridge-hardened-light.svg" width="100%" />
+    </picture>
+  </a>
+</p>
 
 <p align="center">
   <a href="https://github.com/lazy-jig/netease-apple-sync">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/featured-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/featured-light.svg" />
-      <img alt="netease-apple-sync" src="./assets/featured-light.svg" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/repos/netease-apple-sync-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/repos/netease-apple-sync-light.svg" />
+      <img alt="netease-apple-sync" src="./assets/repos/netease-apple-sync-light.svg" width="100%" />
     </picture>
   </a>
 </p>
+<!-- PROJECTS:END -->
 
 <br />
 
