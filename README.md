@@ -12,6 +12,16 @@
 
 <!-- PROJECTS:START -->
 <p align="center">
+  <a href="https://github.com/lazy-jig/gif-lite">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/repos/gif-lite-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/repos/gif-lite-light.svg" />
+      <img alt="gif-lite" src="./assets/repos/gif-lite-light.svg" width="100%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
   <a href="https://github.com/lazy-jig/wechat-ilink-muse-bridge-hardened">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/repos/wechat-ilink-muse-bridge-hardened-dark.svg" />

@@ -10,7 +10,7 @@
 
   <!-- Top bar -->
   <rect x="28" y="24" width="108" height="22" rx="11" fill="#F4F2EC" stroke="#E2DFD7"/>
-  <text x="82" y="38.5" text-anchor="middle" class="f-mono" font-size="10.5" fill="#4B4A45" letter-spacing="0.9">PROJECT · 01</text>
+  <text x="82" y="38.5" text-anchor="middle" class="f-mono" font-size="10.5" fill="#4B4A45" letter-spacing="0.9">PROJECT · 02</text>
 
   <text x="711" y="38.5" text-anchor="end" class="f-mono" font-size="11" fill="#78756E">★ 0  ·  2026-12-16</text>
 
