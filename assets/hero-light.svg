@@ -1,437 +1,314 @@
 <svg width="860" height="240" viewBox="0 0 860 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="lazy-jig · 行行">
   <defs>
-    <!-- Deep cinematic obsidian night-sky gradient -->
-    <linearGradient id="sky-bg" x1="0" y1="0" x2="860" y2="240" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#06070A"/>
-      <stop offset="52%" stop-color="#0B0D12"/>
-      <stop offset="100%" stop-color="#11141C"/>
-    </linearGradient>
-
-    <!-- Atmospheric moonlight bloom around the star's sky sector -->
-    <radialGradient id="sky-bloom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(708 102) rotate(165) scale(520 220)">
-      <stop offset="0%" stop-color="#E6ECF8" stop-opacity="0.14"/>
-      <stop offset="34%" stop-color="#B9C4D8" stop-opacity="0.055"/>
-      <stop offset="72%" stop-color="#7E8AA0" stop-opacity="0.015"/>
-      <stop offset="100%" stop-color="#06070A" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Soft cinema edge vignette -->
-    <radialGradient id="sky-vignette" cx="50%" cy="50%" r="72%">
-      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.52"/>
-    </radialGradient>
-
-    <!-- Gaussian blur filters for volumetric light, nebula & bokeh sparks -->
-    <filter id="nebula-blur" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="30"/>
-    </filter>
-    <filter id="plume-soft" x="-25%" y="-140%" width="150%" height="380%">
-      <feGaussianBlur stdDeviation="7.5"/>
-    </filter>
-    <filter id="plume-mid" x="-20%" y="-120%" width="140%" height="340%">
-      <feGaussianBlur stdDeviation="2.6"/>
-    </filter>
-    <filter id="corona-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5"/>
-    </filter>
-    <filter id="spark-glow" x="-120%" y="-120%" width="340%" height="340%">
-      <feGaussianBlur stdDeviation="1.5"/>
-    </filter>
-
-    <clipPath id="card-clip">
-      <rect x="1" y="1" width="858" height="238" rx="17.5"/>
-    </clipPath>
-
-    <!-- Volumetric comet wake gradients -->
-    <linearGradient id="plume-outer-grad" x1="-395" y1="0" x2="10" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#DCE4F5" stop-opacity="0"/>
-      <stop offset="32%" stop-color="#DCE4F5" stop-opacity="0.07"/>
-      <stop offset="72%" stop-color="#EEF2FB" stop-opacity="0.26"/>
-      <stop offset="94%" stop-color="#FFFFFF" stop-opacity="0.52"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-
-    <linearGradient id="plume-mid-grad" x1="-335" y1="0" x2="6" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E4EAF7" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#E4EAF7" stop-opacity="0.18"/>
-      <stop offset="78%" stop-color="#F6F8FD" stop-opacity="0.62"/>
-      <stop offset="98%" stop-color="#FFFFFF" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-
-    <linearGradient id="blade-core-grad" x1="-285" y1="0" x2="-2" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="32%" stop-color="#DCE4F5" stop-opacity="0.25"/>
-      <stop offset="78%" stop-color="#F7F9FF" stop-opacity="0.82"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
-    </linearGradient>
-
-    <linearGradient id="filament-grad" x1="-320" y1="0" x2="-12" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="48%" stop-color="#E8EEF9" stop-opacity="0.55"/>
-      <stop offset="90%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-
-    <linearGradient id="mini-plume-grad" x1="-135" y1="0" x2="-2" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E6ECF8" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#E6ECF8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.68"/>
-    </linearGradient>
-
-    <!-- Anamorphic optical flare gradients -->
-    <linearGradient id="flare-h" x1="-68" y1="0" x2="68" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="36%" stop-color="#E6ECF8" stop-opacity="0.22"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.92"/>
-      <stop offset="64%" stop-color="#E6ECF8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="flare-v" x1="0" y1="-64" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="36%" stop-color="#E6ECF8" stop-opacity="0.22"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88"/>
-      <stop offset="64%" stop-color="#E6ECF8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-
-    <!-- Wide radial eclipse aura -->
-    <radialGradient id="eclipse-aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) scale(78)">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
-      <stop offset="34%" stop-color="#D8E2F4" stop-opacity="0.13"/>
-      <stop offset="68%" stop-color="#9BA8C2" stop-opacity="0.035"/>
-      <stop offset="100%" stop-color="#06070A" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- 3D Faceted Obsidian Gemstone Gradients -->
-    <linearGradient id="facet-tl" x1="-26" y1="-34" x2="4" y2="4" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2D323E"/>
-      <stop offset="55%" stop-color="#12141A"/>
-      <stop offset="100%" stop-color="#050608"/>
-    </linearGradient>
-    <linearGradient id="facet-tr" x1="26" y1="-34" x2="-4" y2="6" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#090A0E"/>
-      <stop offset="100%" stop-color="#030305"/>
-    </linearGradient>
-    <linearGradient id="facet-bl" x1="-26" y1="34" x2="6" y2="-4" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1A1D25"/>
-      <stop offset="100%" stop-color="#060709"/>
-    </linearGradient>
-    <linearGradient id="facet-br" x1="28" y1="34" x2="-4" y2="-4" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#101218"/>
-      <stop offset="100%" stop-color="#040507"/>
-    </linearGradient>
-
-    <!-- Directional cold-silver eclipse rim (brightest on flight leading edge) -->
-    <linearGradient id="obsidian-rim" x1="-34" y1="22" x2="34" y2="-28" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7B8494" stop-opacity="0.55"/>
-      <stop offset="48%" stop-color="#DDE4F2" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
-    </linearGradient>
-
-    <!-- Seamless starfield tile (460px wide) -->
-    <g id="far-stars-tile">
-      <circle cx="24" cy="28" r="0.75" fill="#DCE4F5" opacity="0.28"/>
-      <circle cx="66" cy="112" r="0.65" fill="#FFFFFF" opacity="0.22"/>
-      <circle cx="94" cy="54" r="0.85" fill="#DCE4F5" opacity="0.34"/>
-      <circle cx="132" cy="168" r="0.7" fill="#FFFFFF" opacity="0.20"/>
-      <circle cx="164" cy="34" r="0.65" fill="#DCE4F5" opacity="0.25"/>
-      <circle cx="204" cy="96" r="0.8" fill="#FFFFFF" opacity="0.30"/>
-      <circle cx="238" cy="196" r="0.7" fill="#DCE4F5" opacity="0.22"/>
-      <circle cx="272" cy="46" r="0.9" fill="#FFFFFF" opacity="0.36"/>
-      <circle cx="312" cy="142" r="0.65" fill="#DCE4F5" opacity="0.24"/>
-      <circle cx="348" cy="76" r="0.75" fill="#FFFFFF" opacity="0.28"/>
-      <circle cx="386" cy="204" r="0.8" fill="#DCE4F5" opacity="0.26"/>
-      <circle cx="426" cy="36" r="0.7" fill="#FFFFFF" opacity="0.32"/>
-      <circle cx="448" cy="128" r="0.65" fill="#DCE4F5" opacity="0.22"/>
-    </g>
-
-    <g id="mid-stars-tile">
-      <circle cx="38" cy="74" r="1.15" fill="#FFFFFF" opacity="0.48"/>
-      <circle cx="118" cy="134" r="1.0" fill="#DCE4F5" opacity="0.38"/>
-      <circle cx="188" cy="44" r="1.25" fill="#FFFFFF" opacity="0.54"/>
-      <circle cx="256" cy="164" r="0.95" fill="#DCE4F5" opacity="0.36"/>
-      <circle cx="328" cy="62" r="1.1" fill="#FFFFFF" opacity="0.46"/>
-      <circle cx="404" cy="152" r="1.2" fill="#DCE4F5" opacity="0.42"/>
-      <circle cx="442" cy="86" r="0.95" fill="#FFFFFF" opacity="0.40"/>
-    </g>
-
-    <g id="near-streaks-tile">
-      <line x1="50" y1="42" x2="62" y2="42" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.26"/>
-      <line x1="196" y1="184" x2="212" y2="184" stroke="#DCE4F5" stroke-width="0.85" stroke-linecap="round" opacity="0.22"/>
-      <line x1="342" y1="118" x2="352" y2="118" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" opacity="0.24"/>
-      <line x1="422" y1="54" x2="432" y2="54" stroke="#DCE4F5" stroke-width="0.75" stroke-linecap="round" opacity="0.20"/>
-    </g>
-
+    <clipPath id="frame"><rect width="860" height="240" rx="18"/></clipPath>
+    <clipPath id="near"><path d="M-350 -90H0V-88A88 88 0 0 0 -88 0H350V100H-350Z"/></clipPath>
     <style>
-      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
-      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-
-      /* Infinite seamless parallax starfield scrolling */
-      @keyframes scrollSpace {
-        0% { transform: translateX(0px); }
-        100% { transform: translateX(-460px); }
+      @keyframes drift { to { stroke-dashoffset: -360px } }
+      @keyframes sail {
+        0%,100% { transform: translate(-19px,3.3px) rotate(-4deg) }
+        50% { transform: translate(19px,-4.3px) rotate(4deg) }
       }
-      .sky-far { animation: scrollSpace 22s linear infinite; }
-      .sky-mid { animation: scrollSpace 12.5s linear infinite; }
-      .sky-near { animation: scrollSpace 5.8s linear infinite; }
-
-      /* Non-harmonic compound weightless star flight */
-      @keyframes hoverX {
-        0%, 100% { transform: translateX(0px); }
-        50% { transform: translateX(5px); }
+      @keyframes shimmer {
+        0%,100% { opacity:.66; transform:scale(.93) }
+        50% { opacity:1; transform:scale(1.09) }
       }
-      @keyframes hoverY {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-4.5px); }
+      @keyframes echo {
+        from { stroke-dashoffset: 0; opacity:0 }
+        12% { opacity:0 }
+        22% { opacity:1 }
+        61% { opacity:.64 }
+        86%,to { stroke-dashoffset:-640px; opacity:0 }
       }
-      @keyframes starPulse {
-        0%, 100% { transform: scale(1) rotate(0deg); }
-        46% { transform: scale(1.045) rotate(1.4deg); }
-        74% { transform: scale(0.988) rotate(-0.8deg); }
-      }
-      @keyframes coronaPulse {
-        0%, 100% { opacity: 0.72; transform: scale(0.95); }
-        46% { opacity: 1; transform: scale(1.12); }
-      }
-      @keyframes flarePulse {
-        0%, 100% { opacity: 0.56; transform: scale(0.92); }
-        46% { opacity: 0.96; transform: scale(1.08); }
-      }
-      @keyframes plumeBreath {
-        0%, 100% { transform: scaleX(1); opacity: 0.95; }
-        50% { transform: scaleX(0.93); opacity: 0.76; }
-      }
-      @keyframes flowDash {
-        0% { stroke-dashoffset: 0; }
-        100% { stroke-dashoffset: 260; }
-      }
-      @keyframes miniCruise {
-        0%, 100% { transform: translate(0px, 0px) scale(0.93); opacity: 0.78; }
-        50% { transform: translate(3.5px, -3.5px) scale(1.08); opacity: 1; }
-      }
-
-      /* Multi-depth cascading stardust particles */
-      @keyframes sparkFar {
-        0% { transform: translate(0px, 0px) scale(0.8); opacity: 0; }
-        12% { opacity: 0.92; }
-        45% { opacity: 0.55; }
-        82% { opacity: 0.18; }
-        100% { transform: translate(-290px, 14px) scale(0.15); opacity: 0; }
-      }
-      @keyframes sparkMidUp {
-        0% { transform: translate(0px, 0px) scale(0.9); opacity: 0; }
-        14% { opacity: 0.85; }
-        55% { opacity: 0.42; }
-        100% { transform: translate(-215px, -16px) scale(0.18); opacity: 0; }
-      }
-      @keyframes sparkMidDown {
-        0% { transform: translate(0px, 0px) scale(0.9); opacity: 0; }
-        14% { opacity: 0.82; }
-        55% { opacity: 0.40; }
-        100% { transform: translate(-230px, 22px) scale(0.18); opacity: 0; }
-      }
-      @keyframes bokehDrift {
-        0% { transform: translate(0px, 0px) scale(0.7); opacity: 0; }
-        18% { opacity: 0.65; }
-        70% { opacity: 0.22; }
-        100% { transform: translate(-185px, 9px) scale(0.25); opacity: 0; }
-      }
-      @keyframes shardPeelUp {
-        0% { transform: translate(0px, 0px) rotate(0deg) scale(0.7); opacity: 0; }
-        16% { opacity: 0.9; }
-        68% { opacity: 0.32; }
-        100% { transform: translate(-225px, -20px) rotate(-38deg) scale(0.2); opacity: 0; }
-      }
-      @keyframes shardPeelDown {
-        0% { transform: translate(0px, 0px) rotate(0deg) scale(0.7); opacity: 0; }
-        16% { opacity: 0.86; }
-        68% { opacity: 0.30; }
-        100% { transform: translate(-205px, 22px) rotate(34deg) scale(0.2); opacity: 0; }
-      }
-
-      .rig-x { animation: hoverX 7.4s ease-in-out infinite; }
-      .rig-y { animation: hoverY 4.8s ease-in-out infinite; }
-      .star-crystal { transform-origin: 0px 0px; animation: starPulse 5.4s ease-in-out infinite; }
-      .corona-ring { transform-origin: 0px 0px; animation: coronaPulse 5.4s ease-in-out infinite; }
-      .lens-flare { transform-origin: 0px 0px; animation: flarePulse 4.1s ease-in-out infinite; }
-      .plume-group { transform-origin: 0px 0px; animation: plumeBreath 4.2s ease-in-out infinite; }
-      .mini-rig { transform-origin: 0px 0px; animation: miniCruise 5.2s ease-in-out -1.7s infinite; }
-
-      .fl-1 { stroke-dasharray: 64 196; animation: flowDash 2.6s linear infinite; }
-      .fl-2 { stroke-dasharray: 38 222; animation: flowDash 3.4s linear -1.2s infinite; }
-      .fl-3 { stroke-dasharray: 28 232; animation: flowDash 4.0s linear -2.5s infinite; }
-
-      /* Staggered particle delays for lush continuous stream */
-      .sp01 { animation: sparkFar 2.6s cubic-bezier(0.2, 0, 0.45, 1) -0.15s infinite; }
-      .sp02 { animation: sparkMidUp 3.1s cubic-bezier(0.2, 0, 0.45, 1) -0.75s infinite; }
-      .sp03 { animation: sparkMidDown 2.9s cubic-bezier(0.2, 0, 0.45, 1) -1.35s infinite; }
-      .sp04 { animation: sparkFar 3.4s cubic-bezier(0.2, 0, 0.45, 1) -1.95s infinite; }
-      .sp05 { animation: sparkMidUp 2.7s cubic-bezier(0.2, 0, 0.45, 1) -2.45s infinite; }
-      .sp06 { animation: sparkMidDown 3.5s cubic-bezier(0.2, 0, 0.45, 1) -0.45s infinite; }
-      .sp07 { animation: sparkFar 3.0s cubic-bezier(0.2, 0, 0.45, 1) -1.10s infinite; }
-      .sp08 { animation: sparkMidUp 3.8s cubic-bezier(0.2, 0, 0.45, 1) -2.85s infinite; }
-      .sp09 { animation: sparkMidDown 3.2s cubic-bezier(0.2, 0, 0.45, 1) -1.70s infinite; }
-      .sp10 { animation: sparkFar 2.8s cubic-bezier(0.2, 0, 0.45, 1) -2.20s infinite; }
-      .sp11 { animation: sparkMidUp 3.3s cubic-bezier(0.2, 0, 0.45, 1) -0.95s infinite; }
-      .sp12 { animation: sparkMidDown 3.7s cubic-bezier(0.2, 0, 0.45, 1) -2.60s infinite; }
-
-      .bk01 { animation: bokehDrift 3.6s ease-out -0.5s infinite; }
-      .bk02 { animation: bokehDrift 4.2s ease-out -1.8s infinite; }
-      .bk03 { animation: bokehDrift 3.9s ease-out -2.9s infinite; }
-      .bk04 { animation: bokehDrift 4.5s ease-out -1.1s infinite; }
-
-      .sh01 { animation: shardPeelUp 3.7s linear -0.35s infinite; }
-      .sh02 { animation: shardPeelDown 4.1s linear -1.65s infinite; }
-      .sh03 { animation: shardPeelUp 4.5s linear -2.75s infinite; }
-      .sh04 { animation: shardPeelDown 3.9s linear -3.15s infinite; }
-
+      @keyframes glint { 0%,100% { opacity:.38 } 50% { opacity:1 } }
+      .drift { animation:drift linear infinite }
+      .echo { animation:echo 7s linear -2.2s infinite }
+      .sail { animation:sail 14s ease-in-out -3.5s infinite }
+      .shimmer { animation:shimmer 7s ease-in-out -2s infinite }
+      .glint { animation:glint 7s ease-in-out infinite }
       @media (prefers-reduced-motion: reduce) {
-        .sky-far, .sky-mid, .sky-near, .rig-x, .rig-y, .star-crystal, .corona-ring,
-        .lens-flare, .plume-group, .mini-rig, .fl-1, .fl-2, .fl-3,
-        .sp01, .sp02, .sp03, .sp04, .sp05, .sp06, .sp07, .sp08, .sp09, .sp10, .sp11, .sp12,
-        .bk01, .bk02, .bk03, .bk04, .sh01, .sh02, .sh03, .sh04 {
-          animation: none;
-        }
+        .drift,.echo,.sail,.shimmer,.glint { animation-play-state:paused }
       }
     </style>
+    <radialGradient id="space" cx="66%" cy="42%" r="66%">
+      <stop stop-color="#21252c"/>
+      <stop offset=".63" stop-color="#0c0e12"/>
+      <stop offset="1" stop-color="#060709"/>
+    </radialGradient>
+    <radialGradient id="air">
+      <stop stop-color="#ebf3ff" stop-opacity=".48"/>
+      <stop offset=".34" stop-color="#ccd7e9" stop-opacity=".19"/>
+      <stop offset=".66" stop-color="#b3c3dd" stop-opacity=".049"/>
+      <stop offset="1" stop-color="#91a5bd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="body" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#020305"/>
+      <stop offset=".77" stop-color="#050609"/>
+      <stop offset=".92" stop-color="#0c0f14"/>
+      <stop offset=".975" stop-color="#252932"/>
+      <stop offset="1" stop-color="#808792"/>
+    </radialGradient>
+    <linearGradient id="night" x1="81%" y1="10%" x2="38%" y2="72%">
+      <stop stop-color="#010204" stop-opacity="0"/>
+      <stop offset=".43" stop-color="#010204" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#010204"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="82%" y1="10%" x2="25%" y2="79%">
+      <stop stop-color="#fff"/>
+      <stop offset=".15" stop-color="#dae4f4" stop-opacity=".64"/>
+      <stop offset=".52" stop-color="#939ca6" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#939ca6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wake" gradientUnits="userSpaceOnUse" x1="-304" x2="272">
+      <stop stop-color="#b7c5dc" stop-opacity="0"/>
+      <stop offset=".1" stop-color="#c0cce0" stop-opacity=".24"/>
+      <stop offset=".36" stop-color="#c0cce0" stop-opacity=".38"/>
+      <stop offset=".7" stop-color="#e3e9f3" stop-opacity=".83"/>
+      <stop offset=".84" stop-color="#fff"/>
+      <stop offset=".9" stop-color="#fff" stop-opacity=".5"/>
+      <stop offset=".96" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="spark">
+      <stop stop-color="#fff"/>
+      <stop offset=".16" stop-color="#fcfdff" stop-opacity=".6"/>
+      <stop offset=".46" stop-color="#e6efff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#cfdbf4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silver" x2=".78" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".38" stop-color="#9ea5ae"/>
+      <stop offset=".495" stop-color="#14171e"/>
+      <stop offset=".65" stop-color="#5c626c"/>
+      <stop offset=".89" stop-color="#f8fbff"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .9 .9 .9 0 -1.25"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <radialGradient id="falloff">
+      <stop stop-color="#fff" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="4"/></filter>
   </defs>
-
-  <!-- Outer frame -->
-  <rect x="0.5" y="0.5" width="859" height="239" rx="18" fill="url(#sky-bg)" stroke="#C9C6BE"/>
-
-  <g clip-path="url(#card-clip)">
-    <!-- Atmospheric lunar bloom & soft monochrome nebula clouds -->
-    <rect x="1" y="1" width="858" height="238" fill="url(#sky-bloom)"/>
-    <ellipse cx="645" cy="112" rx="235" ry="62" transform="rotate(-11 645 112)" fill="#D8E2F4" fill-opacity="0.045" filter="url(#nebula-blur)"/>
-    <ellipse cx="450" cy="156" rx="190" ry="44" transform="rotate(-11 450 156)" fill="#B6C2D9" fill-opacity="0.028" filter="url(#nebula-blur)"/>
-
-    <!-- Three-layer seamless parallax starfield gliding along -11 deg flight axis -->
-    <g transform="translate(430, 120) rotate(-11) translate(-460, -110)">
-      <g class="sky-far">
-        <use href="#far-stars-tile" x="0" y="0"/>
-        <use href="#far-stars-tile" x="460" y="0"/>
-        <use href="#far-stars-tile" x="920" y="0"/>
-      </g>
-      <g class="sky-mid">
-        <use href="#mid-stars-tile" x="0" y="0"/>
-        <use href="#mid-stars-tile" x="460" y="0"/>
-        <use href="#mid-stars-tile" x="920" y="0"/>
-      </g>
-      <g class="sky-near">
-        <use href="#near-streaks-tile" x="0" y="0"/>
-        <use href="#near-streaks-tile" x="460" y="0"/>
-        <use href="#near-streaks-tile" x="920" y="0"/>
-      </g>
+  <g clip-path="url(#frame)">
+    <rect width="860" height="240" fill="url(#space)"/>
+    <ellipse cx="592" cy="63" rx="172" ry="130" fill="url(#air)"/>
+    <ellipse cx="590" cy="70" rx="207" ry="150" fill="url(#falloff)" filter="url(#grain)"/>
+    <g fill="#f2f6ff">
+      <circle cx="707.41" cy="213" r="0.38" opacity="0.51"/>
+      <circle cx="213.89" cy="94.76" r="1.07" opacity="0.61"/>
+      <circle cx="27.74" cy="89.24" r="0.65" opacity="0.53"/>
+      <circle cx="46.42" cy="26.96" r="0.39" opacity="0.34"/>
+      <circle cx="570.59" cy="205.04" r="0.41" opacity="0.41"/>
+      <circle cx="253.14" cy="91.94" r="0.43" opacity="0.47"/>
+      <circle cx="739.26" cy="215.93" r="0.39" opacity="0.41"/>
+      <circle cx="487.09" cy="229.14" r="0.39" opacity="0.33"/>
+      <circle cx="688.78" cy="187.23" r="0.5" opacity="0.23"/>
+      <circle cx="603.02" cy="212.7" r="0.45" opacity="0.36"/>
+      <circle cx="378.98" cy="61.77" r="0.38" opacity="0.24"/>
+      <circle cx="201.11" cy="90.22" r="0.68" opacity="0.41"/>
+      <circle cx="478.59" cy="227.05" r="0.56" opacity="0.29"/>
+      <circle cx="831.65" cy="79.68" r="0.38" opacity="0.23"/>
+      <circle cx="346.48" cy="81.82" r="0.39" opacity="0.45"/>
+      <circle cx="192.57" cy="176.98" r="0.4" opacity="0.46"/>
+      <circle cx="637.63" cy="185.45" r="0.39" opacity="0.48"/>
+      <circle cx="593.38" cy="225.22" r="0.62" opacity="0.37"/>
+      <circle cx="639.68" cy="167.69" r="0.42" opacity="0.52"/>
+      <circle cx="172.48" cy="116.79" r="0.46" opacity="0.43"/>
+      <circle cx="844.91" cy="109.83" r="0.5" opacity="0.4"/>
+      <circle cx="133.9" cy="120.3" r="0.9" opacity="0.46"/>
+      <circle cx="11.71" cy="51.69" r="0.38" opacity="0.49"/>
+      <circle cx="249.3" cy="54.57" r="1.14" opacity="0.46"/>
+      <circle cx="150.17" cy="121.86" r="1.13" opacity="0.45"/>
+      <circle cx="510.17" cy="208.36" r="0.39" opacity="0.47"/>
+      <circle cx="229.54" cy="13.9" r="0.38" opacity="0.23"/>
+      <circle cx="178.08" cy="73.33" r="0.63" opacity="0.52"/>
+      <circle cx="263.71" cy="137.8" r="0.79" opacity="0.57"/>
+      <circle cx="191.13" cy="185.64" r="0.75" opacity="0.6"/>
+      <circle cx="781.19" cy="146.37" r="0.52" opacity="0.53"/>
+      <circle cx="762.22" cy="159.25" r="0.74" opacity="0.41"/>
+      <circle cx="37.69" cy="65.28" r="0.89" opacity="0.65"/>
+      <circle cx="265.07" cy="10.28" r="0.4" opacity="0.46"/>
+      <circle cx="820.04" cy="17.82" r="0.57" opacity="0.42"/>
+      <circle cx="198.84" cy="11.53" r="0.38" opacity="0.3"/>
+      <circle cx="274.67" cy="44.8" r="0.42" opacity="0.41"/>
+      <circle cx="561.59" cy="22.83" r="0.38" opacity="0.2"/>
+      <circle cx="59.63" cy="26.46" r="0.4" opacity="0.39"/>
+      <circle cx="816.2" cy="179.8" r="0.58" opacity="0.35"/>
+      <circle cx="398.99" cy="33.73" r="1.14" opacity="0.54"/>
+      <circle cx="452.49" cy="48.3" r="0.77" opacity="0.48"/>
+      <circle cx="307.66" cy="86.74" r="0.38" opacity="0.44"/>
+      <circle cx="442.5" cy="225.08" r="0.4" opacity="0.34"/>
+      <circle cx="639.61" cy="167.22" r="0.39" opacity="0.19"/>
+      <circle cx="622.08" cy="191.31" r="0.98" opacity="0.38"/>
+      <circle cx="641.68" cy="216.13" r="0.43" opacity="0.44"/>
+      <circle cx="352.45" cy="16.24" r="0.44" opacity="0.36"/>
+      <circle cx="556.8" cy="15.97" r="0.38" opacity="0.37"/>
+      <circle cx="645.78" cy="208.77" r="0.38" opacity="0.22"/>
+      <circle cx="248.58" cy="71.67" r="0.93" opacity="0.47"/>
+      <circle cx="812.17" cy="166.48" r="0.88" opacity="0.57"/>
+      <circle cx="190.16" cy="171.87" r="0.38" opacity="0.51"/>
+      <circle cx="638.78" cy="227.32" r="1.05" opacity="0.4"/>
+      <circle cx="739.32" cy="221.42" r="0.48" opacity="0.26"/>
+      <circle cx="70.42" cy="42.67" r="0.81" opacity="0.5"/>
+      <circle cx="210.27" cy="49.93" r="1.15" opacity="0.45"/>
+      <circle cx="358.53" cy="95.8" r="0.62" opacity="0.47"/>
+      <circle cx="95.71" cy="112.76" r="0.99" opacity="0.57"/>
+      <circle cx="812.95" cy="160.65" r="0.39" opacity="0.34"/>
+      <circle cx="127.86" cy="28.19" r="0.55" opacity="0.45"/>
+      <circle cx="73.04" cy="98.11" r="0.38" opacity="0.39"/>
+      <circle cx="184.76" cy="55.24" r="0.47" opacity="0.43"/>
+      <circle cx="251.01" cy="149.57" r="0.97" opacity="0.63"/>
+      <circle cx="89.28" cy="43.31" r="0.45" opacity="0.34"/>
+      <circle cx="215.39" cy="36.16" r="0.47" opacity="0.26"/>
+      <circle cx="537.99" cy="31.92" r="0.89" opacity="0.56"/>
+      <circle cx="362" cy="24.71" r="0.38" opacity="0.32"/>
+      <circle cx="58.28" cy="125.49" r="0.39" opacity="0.19"/>
+      <circle cx="172.4" cy="97.98" r="1.03" opacity="0.44"/>
+      <circle cx="22.17" cy="132.24" r="0.39" opacity="0.22"/>
+      <circle cx="232.27" cy="133.29" r="0.69" opacity="0.54"/>
+      <circle cx="143.51" cy="122.2" r="0.39" opacity="0.28"/>
+      <circle cx="202.48" cy="119.84" r="0.4" opacity="0.19"/>
+      <circle cx="512.65" cy="26.88" r="0.77" opacity="0.49"/>
+      <g transform="translate(92 74) scale(3.3)"><g class="glint" style="animation-delay:-1.94s">
+      <circle r="2.5" fill="url(#spark)" opacity=".25"/><path d="M0 -1.2 Q.05 -.06 1 0 Q.05 .06 0 1.2 Q-.05 .06 -1 0 Q-.05 -.06 0 -1.2Z"/>
+    </g></g>
+      <g transform="translate(296 54) scale(5.4)"><g class="glint" style="animation-delay:-0.65s">
+      <circle r="2.5" fill="url(#spark)" opacity=".25"/><path d="M0 -1.2 Q.05 -.06 1 0 Q.05 .06 0 1.2 Q-.05 .06 -1 0 Q-.05 -.06 0 -1.2Z"/>
+    </g></g>
+      <g transform="translate(661 191) scale(3.9)"><g class="glint" style="animation-delay:-5.78s">
+      <circle r="2.5" fill="url(#spark)" opacity=".25"/><path d="M0 -1.2 Q.05 -.06 1 0 Q.05 .06 0 1.2 Q-.05 .06 -1 0 Q-.05 -.06 0 -1.2Z"/>
+    </g></g>
+      <g transform="translate(807 144) scale(2.5)"><g class="glint" style="animation-delay:-1.86s">
+      <circle r="2.5" fill="url(#spark)" opacity=".25"/><path d="M0 -1.2 Q.05 -.06 1 0 Q.05 .06 0 1.2 Q-.05 .06 -1 0 Q-.05 -.06 0 -1.2Z"/>
+    </g></g>
     </g>
-
-    <!-- Cinema edge vignette -->
-    <rect x="1" y="1" width="858" height="238" fill="url(#sky-vignette)"/>
-
-    <!-- Hero Obsidian Eclipse Star System anchored right, slicing at -11 deg -->
-    <g transform="translate(716, 102) rotate(-11)">
-      <g class="rig-x">
-        <g class="rig-y">
-          <!-- Volumetric 3-layer comet wake -->
-          <g class="plume-group">
-            <!-- Outer atmospheric mist plume -->
-            <path d="M 4 -17 Q -145 -8 -390 16 Q -145 10 4 17 Z" fill="url(#plume-outer-grad)" filter="url(#plume-soft)"/>
-            <!-- Mid luminous plasma ribbon -->
-            <path d="M 2 -6.5 Q -130 -2.4 -330 12.5 Q -130 3.6 2 6.5 Z" fill="url(#plume-mid-grad)" filter="url(#plume-mid)"/>
-            <!-- Crisp razor-sharp slicing blade core -->
-            <path d="M -2 -1.7 Q -118 -0.4 -282 10 Q -118 1.2 -2 1.7 Z" fill="url(#blade-core-grad)"/>
-          </g>
-
-          <!-- Flowing energy light threads inside & flanking the wake -->
-          <path d="M -14 -1.2 Q -135 1 -316 12.5" stroke="url(#filament-grad)" stroke-width="1.15" stroke-linecap="round" fill="none" class="fl-1"/>
-          <path d="M -20 -15 Q -135 -12 -266 -1.5" stroke="url(#filament-grad)" stroke-width="0.9" stroke-linecap="round" fill="none" class="fl-2"/>
-          <path d="M -22 15.5 Q -135 18 -254 27.5" stroke="url(#filament-grad)" stroke-width="0.85" stroke-linecap="round" fill="none" class="fl-3"/>
-
-          <!-- Soft out-of-focus bokeh ember orbs -->
-          <g filter="url(#spark-glow)">
-            <g transform="translate(-16, -9)"><circle cx="0" cy="0" r="2.7" fill="#FFFFFF" class="bk01"/></g>
-            <g transform="translate(-26, 11)"><circle cx="0" cy="0" r="2.3" fill="#DCE4F5" class="bk02"/></g>
-            <g transform="translate(-32, -17)"><circle cx="0" cy="0" r="2.0" fill="#FFFFFF" class="bk03"/></g>
-            <g transform="translate(-22, 18)"><circle cx="0" cy="0" r="2.1" fill="#DCE4F5" class="bk04"/></g>
-          </g>
-
-          <!-- 12 crisp cascading stardust sparks -->
-          <g transform="translate(-12, -5)"><circle cx="0" cy="0" r="1.75" fill="#FFFFFF" class="sp01"/></g>
-          <g transform="translate(-18, -14)"><circle cx="0" cy="0" r="1.45" fill="#EEF2FB" class="sp02"/></g>
-          <g transform="translate(-16, 8)"><circle cx="0" cy="0" r="1.6" fill="#FFFFFF" class="sp03"/></g>
-          <g transform="translate(-24, 2)"><circle cx="0" cy="0" r="1.25" fill="#DCE4F5" class="sp04"/></g>
-          <g transform="translate(-22, -21)"><circle cx="0" cy="0" r="1.15" fill="#FFFFFF" class="sp05"/></g>
-          <g transform="translate(-20, 17)"><circle cx="0" cy="0" r="1.35" fill="#EEF2FB" class="sp06"/></g>
-          <g transform="translate(-30, -3)"><circle cx="0" cy="0" r="1.1" fill="#FFFFFF" class="sp07"/></g>
-          <g transform="translate(-28, -11)"><circle cx="0" cy="0" r="0.95" fill="#DCE4F5" class="sp08"/></g>
-          <g transform="translate(-34, 12)"><circle cx="0" cy="0" r="1.2" fill="#FFFFFF" class="sp09"/></g>
-          <g transform="translate(-14, 1)"><circle cx="0" cy="0" r="1.4" fill="#FFFFFF" class="sp10"/></g>
-          <g transform="translate(-38, -7)"><circle cx="0" cy="0" r="0.95" fill="#EEF2FB" class="sp11"/></g>
-          <g transform="translate(-26, 22)"><circle cx="0" cy="0" r="1.05" fill="#DCE4F5" class="sp12"/></g>
-
-          <!-- 4 delicate micro 4-point star shards peeling off the wake -->
-          <g transform="translate(-24, -22)">
-            <path d="M 0 -5.6 C 0.6 -2.0 1.7 -0.6 4.6 0 C 1.7 0.6 0.6 2.0 0 5.6 C -0.6 2.0 -1.7 0.6 -4.6 0 C -1.7 -0.6 -0.6 -2.0 0 -5.6 Z" fill="#FFFFFF" class="sh01"/>
-          </g>
-          <g transform="translate(-28, 23)">
-            <path d="M 0 -4.8 C 0.5 -1.7 1.4 -0.5 3.9 0 C 1.4 0.5 0.5 1.7 0 4.8 C -0.5 1.7 -1.4 0.5 -3.9 0 C -1.4 -0.5 -0.5 -1.7 0 -4.8 Z" fill="#EEF2FB" class="sh02"/>
-          </g>
-          <g transform="translate(-44, -14)">
-            <path d="M 0 -3.8 C 0.4 -1.3 1.1 -0.4 3.1 0 C 1.1 0.4 0.4 1.3 0 3.8 C -0.4 1.3 -1.1 0.4 -3.1 0 C -1.1 -0.4 -0.4 -1.3 0 -3.8 Z" fill="#FFFFFF" class="sh03"/>
-          </g>
-          <g transform="translate(-40, 15)">
-            <path d="M 0 -3.5 C 0.35 -1.2 1.0 -0.35 2.8 0 C 1.0 0.35 0.35 1.2 0 3.5 C -0.35 1.2 -1.0 0.35 -2.8 0 C -1.0 -0.35 -0.35 -1.2 0 -3.5 Z" fill="#DCE4F5" class="sh04"/>
-          </g>
-
-          <!-- Companion Mini Obsidian Star (Star B) -->
-          <g transform="translate(-72, -46)">
-            <g class="mini-rig">
-              <path d="M -2 -2.6 Q -56 -0.8 -132 4.5 Q -56 1.2 -2 2.6 Z" fill="url(#mini-plume-grad)" filter="url(#plume-mid)"/>
-              <path d="M -2 -0.8 Q -48 -0.2 -106 3.5 Q -48 0.5 -2 0.8 Z" fill="url(#mini-plume-grad)"/>
-              <g transform="rotate(7)">
-                <path d="M 0 -13 C 1.1 -4.6 3.8 -1.1 10.8 0 C 3.8 1.1 1.1 4.6 0 13 C -1.1 4.6 -3.8 1.1 -10.8 0 C -3.8 -1.1 -1.1 -4.6 0 -13 Z" fill="#FFFFFF" fill-opacity="0.55" filter="url(#spark-glow)"/>
-                <path d="M 0 -12.5 C 1.05 -4.4 3.6 -1.05 10.2 0 C 3.6 1.05 1.05 4.4 0 12.5 C -1.05 4.4 -3.6 1.05 -10.2 0 C -3.6 -1.05 -1.05 -4.4 0 -12.5 Z" fill="#07080B" stroke="#F0F4FC" stroke-width="1.05" stroke-linejoin="round"/>
-              </g>
+    <g transform="translate(526 119) rotate(-16)" stroke="#d6e2f1" opacity=".18">
+      <path d="M0 -48 A287 48 0 0 1 287 0 A287 48 0 0 1 0 48" stroke-width="0.55" opacity="0.39"/>
+      <path d="M0 -41 A268 41 0 0 1 268 0 A268 41 0 0 1 0 41" stroke-width="0.55" opacity="0.5"/>
+      <path d="M0 -39 A264 39 0 0 1 264 0 A264 39 0 0 1 0 39" stroke-width="1.1" opacity="0.89"/>
+      <path d="M0 -37 A257 37 0 0 1 257 0 A257 37 0 0 1 0 37" stroke-width="0.48" opacity="0.68"/>
+      <path d="M0 -31 A239 31 0 0 1 239 0 A239 31 0 0 1 0 31" stroke-width="0.7" opacity="0.36"/>
+      <path d="M0 -28 A222 28 0 0 1 222 0 A222 28 0 0 1 0 28" stroke-width="0.4" opacity="0.34"/>
+    </g>
+    <g transform="translate(526 119)">
+      <circle r="88" stroke="url(#rim)" stroke-width="4.5" filter="url(#soft)" opacity=".72"/>
+      <circle r="87.6" fill="url(#body)"/>
+      <circle r="87.5" fill="#fff" opacity=".26" filter="url(#grain)"/>
+      <circle r="88.25" fill="url(#night)" stroke="url(#rim)" stroke-width="1.2"/>
+      <path d="M-43 -76.8 A88 88 0 0 1 83 29.3 A90 90 0 0 0 -43 -76.8Z" fill="url(#rim)"/>
+    </g>
+    <g transform="translate(526 119) rotate(-16)">
+      <g stroke="url(#wake)" clip-path="url(#near)">
+        <path d="M264 0 A264 39 0 1 1 0 -39" stroke-width="5.5" opacity=".44" filter="url(#soft)"/>
+        <path d="M287 0 A287 48 0 1 1 0 -48" stroke-width="0.55" opacity="0.39"/>
+      <path d="M268 0 A268 41 0 1 1 0 -41" stroke-width="0.55" opacity="0.5"/>
+      <path d="M264 0 A264 39 0 1 1 0 -39" stroke-width="1.1" opacity="0.89"/>
+      <path d="M257 0 A257 37 0 1 1 0 -37" stroke-width="0.48" opacity="0.68"/>
+      <path d="M239 0 A239 31 0 1 1 0 -31" stroke-width="0.7" opacity="0.36"/>
+      <path d="M222 0 A222 28 0 1 1 0 -28" stroke-width="0.4" opacity="0.34"/>
+        <g stroke-linecap="round">
+          <path class="drift" d="M253.68 0 A253.68 38.42 0 1 1 0 -38.42" stroke-width="0.41" stroke-dasharray="11.49 24 11.49 63.82 11.49 18.6 11.49 36.29 11.49 110.96 11.49 37.39" opacity="0.38" style="animation-duration:8s;animation-delay:-1.48s"/>
+      <path class="drift" d="M259.59 0 A259.59 44.4 0 1 1 0 -44.4" stroke-width="1.16" stroke-dasharray="0.08 5.22 0.08 10.33 0.08 5.66 0.08 33.36 0.08 5.36 0.08 10.86 0.08 20.38 0.08 18.42 0.08 11.79 0.08 9.75 0.08 5.05 0.08 5 0.08 5.94 0.08 41.24 0.08 41.36 0.08 11.44 0.08 42.55 0.08 37.32 0.08 37.45" opacity="0.33" style="animation-duration:4s;animation-delay:-1.61s"/>
+      <path class="drift" d="M242.42 0 A242.42 33.66 0 1 1 0 -33.66" stroke-width="0.89" stroke-dasharray="0.08 22.45 0.08 6.27 0.08 27.95 0.08 5.4 0.08 5.37 0.08 36.9 0.08 4.52 0.08 4.38 0.08 7.79 0.08 23.94 0.08 4.31 0.08 15.38 0.08 33.7 0.08 8.62 0.08 38.16 0.08 25.1 0.08 20.61 0.08 36.51 0.08 31.12" opacity="0.91" style="animation-duration:9.333333333333334s;animation-delay:-8.65s"/>
+      <path class="drift" d="M273.65 0 A273.65 36.08 0 1 1 0 -36.08" stroke-width="0.77" stroke-dasharray="0.08 5.35 0.08 44.2 0.08 12.77 0.08 24.4 0.08 29.13 0.08 17.46 0.08 16.96 0.08 38.58 0.08 5.56 0.08 35.52 0.08 11.44 0.08 19.84 0.08 7.59 0.08 34.72 0.08 9.87 0.08 13.97 0.08 16.14 0.08 8.81 0.08 6.17" opacity="0.59" style="animation-duration:7s;animation-delay:-3.36s"/>
+      <path class="drift" d="M263.65 0 A263.65 39.87 0 1 1 0 -39.87" stroke-width="1.43" stroke-dasharray="0.08 24.97 0.08 34.48 0.08 12.5 0.08 14.11 0.08 17.7 0.08 22.38 0.08 24.79 0.08 27.22 0.08 5.47 0.08 4.6 0.08 6.8 0.08 17.99 0.08 18.32 0.08 19.88 0.08 9.28 0.08 20.25 0.08 34.66 0.08 11.39 0.08 31.69" opacity="0.74" style="animation-duration:5.090909090909091s;animation-delay:-0.11s"/>
+      <path class="drift" d="M270.27 0 A270.27 39.64 0 1 1 0 -39.64" stroke-width="0.83" stroke-dasharray="0.08 4.02 0.08 33.51 0.08 18.36 0.08 21.31 0.08 6.07 0.08 22.29 0.08 4.05 0.08 15.33 0.08 9.89 0.08 12.2 0.08 36.4 0.08 37.16 0.08 16.49 0.08 28.59 0.08 16.45 0.08 33.82 0.08 14.51 0.08 22.04 0.08 5.99" opacity="0.91" style="animation-duration:4.3076923076923075s;animation-delay:-0.44s"/>
+      <path class="drift" d="M244.37 0 A244.37 34.62 0 1 1 0 -34.62" stroke-width="1.19" stroke-dasharray="0.08 32.1 0.08 4.93 0.08 6.66 0.08 16.69 0.08 18.82 0.08 41.58 0.08 9.16 0.08 6.83 0.08 10.79 0.08 8.81 0.08 42.6 0.08 18.02 0.08 7.65 0.08 7.05 0.08 30.19 0.08 14.02 0.08 45.19 0.08 11.66 0.08 25.73" opacity="0.54" style="animation-duration:7s;animation-delay:-3s"/>
+      <path class="drift" d="M262.38 0 A262.38 38.18 0 1 1 0 -38.18" stroke-width="0.56" stroke-dasharray="10.51 19.47 10.51 90.94 10.51 103.44 10.51 36.83 10.51 20 10.51 26.26" opacity="0.32" style="animation-duration:4s;animation-delay:-0.9s"/>
+      <path class="drift" d="M245.44 0 A245.44 37.29 0 1 1 0 -37.29" stroke-width="0.82" stroke-dasharray="0.08 25.76 0.08 26.3 0.08 16.54 0.08 4.68 0.08 35.37 0.08 27.34 0.08 27.32 0.08 5.16 0.08 9.92 0.08 8.88 0.08 17.26 0.08 28.76 0.08 5.58 0.08 23.75 0.08 13.14 0.08 10.07 0.08 32.84 0.08 24.97 0.08 14.84" opacity="0.81" style="animation-duration:6.222222222222222s;animation-delay:-0.69s"/>
+      <path class="drift" d="M262.14 0 A262.14 32.88 0 1 1 0 -32.88" stroke-width="1.08" stroke-dasharray="0.08 12.18 0.08 6.59 0.08 15.7 0.08 28.01 0.08 5.71 0.08 42.02 0.08 4.65 0.08 4.56 0.08 17.29 0.08 25.65 0.08 24.67 0.08 33.2 0.08 26.43 0.08 5.17 0.08 6.41 0.08 18.69 0.08 35.6 0.08 32.88 0.08 13.07" opacity="0.77" style="animation-duration:4.666666666666667s;animation-delay:-4.44s"/>
+      <path class="drift" d="M253.31 0 A253.31 42.29 0 1 1 0 -42.29" stroke-width="1.43" stroke-dasharray="0.08 21.5 0.08 4.59 0.08 28.91 0.08 16.53 0.08 20.94 0.08 40.25 0.08 14.46 0.08 32.08 0.08 5.1 0.08 4.48 0.08 37.55 0.08 28.7 0.08 15.95 0.08 9.43 0.08 16.43 0.08 25.05 0.08 26.85 0.08 4.84 0.08 4.84" opacity="0.4" style="animation-duration:5.090909090909091s;animation-delay:-3.11s"/>
+      <path class="drift" d="M267.67 0 A267.67 34.67 0 1 1 0 -34.67" stroke-width="1.13" stroke-dasharray="0.08 8.89 0.08 5.07 0.08 17.58 0.08 7.8 0.08 8.37 0.08 45.51 0.08 7.52 0.08 5.63 0.08 5.08 0.08 40.68 0.08 33.44 0.08 46.23 0.08 8 0.08 21.64 0.08 15.74 0.08 5.8 0.08 21.69 0.08 7.52 0.08 46.29" opacity="0.93" style="animation-duration:4.3076923076923075s;animation-delay:-2.53s"/>
+      <path class="drift" d="M253.62 0 A253.62 42.81 0 1 1 0 -42.81" stroke-width="1.46" stroke-dasharray="0.08 7.29 0.08 15.52 0.08 6.27 0.08 30.2 0.08 10.45 0.08 14.2 0.08 5.47 0.08 8.49 0.08 10.28 0.08 18.6 0.08 6.02 0.08 48.57 0.08 50.07 0.08 27.69 0.08 5.86 0.08 19.21 0.08 20.05 0.08 24.4 0.08 29.84" opacity="0.93" style="animation-duration:9.333333333333334s;animation-delay:-1.71s"/>
+      <path class="drift" d="M258.17 0 A258.17 40.6 0 1 1 0 -40.6" stroke-width="1.07" stroke-dasharray="0.08 5.52 0.08 5.79 0.08 18.06 0.08 40.85 0.08 34.33 0.08 11.66 0.08 24.73 0.08 7.35 0.08 12.59 0.08 45.57 0.08 28.6 0.08 23.03 0.08 6.67 0.08 21.94 0.08 25.62 0.08 12.23 0.08 11.48 0.08 7.51 0.08 14.95" opacity="0.35" style="animation-duration:4.3076923076923075s;animation-delay:-2.23s"/>
+      <path class="drift" d="M269.69 0 A269.69 40.18 0 1 1 0 -40.18" stroke-width="0.64" stroke-dasharray="8.75 81.68 8.75 90.6 8.75 10.42 8.75 61.27 8.75 40.02 8.75 23.51" opacity="0.3" style="animation-duration:7s;animation-delay:-2.89s"/>
+      <path class="drift" d="M264.06 0 A264.06 33.19 0 1 1 0 -33.19" stroke-width="0.77" stroke-dasharray="0.08 26.96 0.08 24.04 0.08 7.9 0.08 4.99 0.08 5.21 0.08 35.82 0.08 22 0.08 31.36 0.08 5.12 0.08 41.45 0.08 6.89 0.08 7.62 0.08 5.09 0.08 26.96 0.08 12.17 0.08 24.77 0.08 44.51 0.08 16.92 0.08 8.7" opacity="0.72" style="animation-duration:6.222222222222222s;animation-delay:-4.58s"/>
+      <path class="drift" d="M253.08 0 A253.08 35.32 0 1 1 0 -35.32" stroke-width="0.64" stroke-dasharray="0.08 25.81 0.08 8.52 0.08 8.24 0.08 8.63 0.08 25.33 0.08 9.15 0.08 14.32 0.08 27.3 0.08 6.36 0.08 53.29 0.08 34.13 0.08 8.43 0.08 6.37 0.08 23.81 0.08 24.33 0.08 47.29 0.08 6.3 0.08 14.45 0.08 6.42" opacity="0.32" style="animation-duration:6.222222222222222s;animation-delay:-2.72s"/>
+      <path class="drift" d="M257.43 0 A257.43 39.33 0 1 1 0 -39.33" stroke-width="0.99" stroke-dasharray="0.08 14.62 0.08 28.1 0.08 22.23 0.08 34.17 0.08 19.85 0.08 27.69 0.08 5.2 0.08 8.77 0.08 32.91 0.08 12.14 0.08 11.03 0.08 7.67 0.08 8.58 0.08 31.54 0.08 23.85 0.08 8.61 0.08 4.63 0.08 40.8 0.08 16.09" opacity="0.82" style="animation-duration:6.222222222222222s;animation-delay:-4.07s"/>
+      <path class="drift" d="M258.28 0 A258.28 38.49 0 1 1 0 -38.49" stroke-width="0.98" stroke-dasharray="0.08 6.07 0.08 11.84 0.08 19.58 0.08 20.85 0.08 32.71 0.08 17.32 0.08 37.8 0.08 13.19 0.08 9.25 0.08 31.05 0.08 25.81 0.08 24.36 0.08 4.33 0.08 6.19 0.08 11.75 0.08 25.49 0.08 7.68 0.08 34.28 0.08 18.93" opacity="0.68" style="animation-duration:4.3076923076923075s;animation-delay:-1.01s"/>
+      <path class="drift" d="M254.2 0 A254.2 37.81 0 1 1 0 -37.81" stroke-width="0.58" stroke-dasharray="0.08 9.98 0.08 14.87 0.08 26.35 0.08 15.51 0.08 39.29 0.08 16.63 0.08 17.19 0.08 6.73 0.08 8.29 0.08 31.14 0.08 6.62 0.08 8.72 0.08 6.41 0.08 9.63 0.08 12.54 0.08 52.73 0.08 7.62 0.08 37.09 0.08 31.14" opacity="0.55" style="animation-duration:6.222222222222222s;animation-delay:-1.85s"/>
+      <path class="drift" d="M271.6 0 A271.6 37.55 0 1 1 0 -37.55" stroke-width="1.44" stroke-dasharray="0.08 34.05 0.08 9.59 0.08 17.7 0.08 19.88 0.08 10.6 0.08 44.35 0.08 30.99 0.08 11.3 0.08 5.66 0.08 22.91 0.08 41.23 0.08 28.17 0.08 7.71 0.08 29.72 0.08 5.54 0.08 16.57 0.08 11.08 0.08 5.24 0.08 6.19" opacity="0.43" style="animation-duration:9.333333333333334s;animation-delay:-4.28s"/>
+      <path class="drift" d="M247.79 0 A247.79 37.85 0 1 1 0 -37.85" stroke-width="0.4" stroke-dasharray="6.56 117.36 6.56 50.69 6.56 68.06 6.56 19.98 6.56 28.22 6.56 36.33" opacity="0.55" style="animation-duration:9.333333333333334s;animation-delay:-7.31s"/>
+      <path class="drift" d="M272.22 0 A272.22 40.64 0 1 1 0 -40.64" stroke-width="0.62" stroke-dasharray="0.08 6.65 0.08 23.84 0.08 7.52 0.08 22.65 0.08 6.93 0.08 10.6 0.08 7.89 0.08 32.22 0.08 7.99 0.08 24.47 0.08 7.11 0.08 35.41 0.08 16.68 0.08 9.1 0.08 48.3 0.08 14.01 0.08 22.3 0.08 13.58 0.08 41.23" opacity="0.74" style="animation-duration:4s;animation-delay:-3.99s"/>
+      <path class="drift" d="M272.22 0 A272.22 38.06 0 1 1 0 -38.06" stroke-width="0.66" stroke-dasharray="0.08 17.07 0.08 32.92 0.08 21.25 0.08 16.63 0.08 24.59 0.08 16.26 0.08 15.35 0.08 14.33 0.08 20.29 0.08 7.82 0.08 9.34 0.08 23.26 0.08 23.48 0.08 26.61 0.08 39.01 0.08 6.3 0.08 14.13 0.08 6.59 0.08 23.25" opacity="0.42" style="animation-duration:5.6s;animation-delay:-0.61s"/>
+      <path class="drift" d="M272.2 0 A272.2 39.67 0 1 1 0 -39.67" stroke-width="1.37" stroke-dasharray="0.08 24.14 0.08 35.37 0.08 28.13 0.08 9.55 0.08 31.73 0.08 22.69 0.08 18.25 0.08 23 0.08 5.08 0.08 14.95 0.08 23.47 0.08 5.74 0.08 6.11 0.08 13.33 0.08 24.29 0.08 28.51 0.08 32.19 0.08 7.58 0.08 4.37" opacity="0.46" style="animation-duration:4.3076923076923075s;animation-delay:-1.06s"/>
+      <path class="drift" d="M270.53 0 A270.53 34.38 0 1 1 0 -34.38" stroke-width="1.21" stroke-dasharray="0.08 45.15 0.08 32.95 0.08 21.01 0.08 8.12 0.08 14.61 0.08 8.72 0.08 5.61 0.08 9.63 0.08 9.84 0.08 38.64 0.08 29.38 0.08 6.08 0.08 41.85 0.08 24.58 0.08 29.58 0.08 5.35 0.08 10.34 0.08 5.27 0.08 11.77" opacity="0.44" style="animation-duration:5.6s;animation-delay:-4.83s"/>
+      <path class="drift" d="M263.21 0 A263.21 40.91 0 1 1 0 -40.91" stroke-width="1.47" stroke-dasharray="0.08 38.04 0.08 9.67 0.08 34.79 0.08 5.15 0.08 33.29 0.08 16.54 0.08 9.97 0.08 5.69 0.08 21.07 0.08 11.52 0.08 7.1 0.08 21 0.08 6.86 0.08 5.41 0.08 34.71 0.08 31.35 0.08 28.69 0.08 9.12 0.08 28.51" opacity="0.41" style="animation-duration:9.333333333333334s;animation-delay:-8.77s"/>
+      <path class="drift" d="M254.63 0 A254.63 41.18 0 1 1 0 -41.18" stroke-width="1.2" stroke-dasharray="0.08 31.08 0.08 9.29 0.08 13.62 0.08 11.53 0.08 22.91 0.08 14.92 0.08 5.67 0.08 5.52 0.08 35.77 0.08 4.53 0.08 24.54 0.08 34.59 0.08 4.7 0.08 27.13 0.08 31.58 0.08 35.6 0.08 20.53 0.08 20.32 0.08 4.65" opacity="0.47" style="animation-duration:7s;animation-delay:-1.14s"/>
+      <path class="drift" d="M251.78 0 A251.78 38.43 0 1 1 0 -38.43" stroke-width="0.64" stroke-dasharray="14.93 25.91 14.93 139.23 14.93 34.73 14.93 31.72 14.93 19.37 14.93 19.46" opacity="0.34" style="animation-duration:4s;animation-delay:-0.98s"/>
+      <path class="drift" d="M265.93 0 A265.93 37.13 0 1 1 0 -37.13" stroke-width="0.78" stroke-dasharray="0.08 42.54 0.08 14.97 0.08 14.64 0.08 29.4 0.08 13.83 0.08 5.56 0.08 20.58 0.08 22.75 0.08 22.61 0.08 12.43 0.08 5.64 0.08 39.14 0.08 24.59 0.08 7.05 0.08 19.52 0.08 8.22 0.08 9.11 0.08 36.55 0.08 9.35" opacity="0.52" style="animation-duration:6.222222222222222s;animation-delay:-0.43s"/>
+      <path class="drift" d="M264.45 0 A264.45 41.78 0 1 1 0 -41.78" stroke-width="1.39" stroke-dasharray="0.08 9.1 0.08 31.16 0.08 10.39 0.08 5.47 0.08 38.56 0.08 22.02 0.08 5.63 0.08 8.76 0.08 22.77 0.08 42.35 0.08 38.14 0.08 5.85 0.08 19.27 0.08 28.69 0.08 15.32 0.08 8.6 0.08 5.65 0.08 12.11 0.08 28.64" opacity="0.38" style="animation-duration:6.222222222222222s;animation-delay:-5.3s"/>
+      <path class="drift" d="M275.97 0 A275.97 35.82 0 1 1 0 -35.82" stroke-width="0.6" stroke-dasharray="0.08 5.67 0.08 9.08 0.08 6.74 0.08 37.79 0.08 15.98 0.08 21.87 0.08 6.9 0.08 41.41 0.08 20.72 0.08 30.63 0.08 10.16 0.08 39.33 0.08 9.77 0.08 23.16 0.08 6.09 0.08 6.21 0.08 17.06 0.08 24.07 0.08 25.84" opacity="0.44" style="animation-duration:7s;animation-delay:-0.86s"/>
+      <path class="drift" d="M282.71 0 A282.71 41.2 0 1 1 0 -41.2" stroke-width="0.75" stroke-dasharray="0.08 6.84 0.08 22.82 0.08 25.8 0.08 7.27 0.08 40.26 0.08 11.75 0.08 18.21 0.08 5.15 0.08 23.95 0.08 15.63 0.08 13.7 0.08 22.41 0.08 29.6 0.08 36.95 0.08 29.54 0.08 22.94 0.08 13.57 0.08 6.94 0.08 5.15" opacity="0.45" style="animation-duration:4s;animation-delay:-3.12s"/>
+      <path class="drift" d="M270.02 0 A270.02 37.96 0 1 1 0 -37.96" stroke-width="0.7" stroke-dasharray="0.08 6.63 0.08 6.53 0.08 5.41 0.08 15.89 0.08 50.37 0.08 12.06 0.08 45.03 0.08 5.98 0.08 13.24 0.08 6.1 0.08 31.47 0.08 22.83 0.08 14.19 0.08 44.88 0.08 7.77 0.08 13.86 0.08 5.45 0.08 42.8 0.08 7.99" opacity="0.59" style="animation-duration:6.222222222222222s;animation-delay:-0.76s"/>
+      <path class="drift" d="M263.29 0 A263.29 39.67 0 1 1 0 -39.67" stroke-width="1" stroke-dasharray="0.08 19.25 0.08 10.77 0.08 28.78 0.08 35.08 0.08 6.17 0.08 11.42 0.08 6.66 0.08 26.91 0.08 8.71 0.08 9.27 0.08 9.26 0.08 44.62 0.08 26.4 0.08 12.23 0.08 24.78 0.08 28.63 0.08 12.1 0.08 5.97 0.08 31.47" opacity="0.57" style="animation-duration:4s;animation-delay:-1.46s"/>
+      <path class="drift" d="M256.5 0 A256.5 40.13 0 1 1 0 -40.13" stroke-width="0.44" stroke-dasharray="5.92 103.51 5.92 69.79 5.92 26.92 5.92 40.04 5.92 43.09 5.92 41.13" opacity="0.69" style="animation-duration:4s;animation-delay:-2.07s"/>
+      <path class="drift" d="M275.27 0 A275.27 41.86 0 1 1 0 -41.86" stroke-width="0.65" stroke-dasharray="0.08 48.68 0.08 5.25 0.08 19.91 0.08 28.75 0.08 13.72 0.08 13.41 0.08 11.63 0.08 42.02 0.08 14.86 0.08 20.51 0.08 16.24 0.08 7.99 0.08 11.01 0.08 7.56 0.08 9.26 0.08 19.58 0.08 6.89 0.08 48.84 0.08 12.37" opacity="0.79" style="animation-duration:4s;animation-delay:-3.3s"/>
+      <path class="drift" d="M256.07 0 A256.07 42.82 0 1 1 0 -42.82" stroke-width="1.12" stroke-dasharray="0.08 6.25 0.08 20.32 0.08 30.09 0.08 29.58 0.08 5.12 0.08 31.44 0.08 6.56 0.08 21.76 0.08 4.96 0.08 9.94 0.08 35.48 0.08 4.95 0.08 25.39 0.08 32.71 0.08 17.11 0.08 32 0.08 10.72 0.08 29.15 0.08 4.95" opacity="0.82" style="animation-duration:5.090909090909091s;animation-delay:-1.59s"/>
+      <path class="drift" d="M262.31 0 A262.31 33.29 0 1 1 0 -33.29" stroke-width="1.28" stroke-dasharray="0.08 6.68 0.08 14.16 0.08 26.44 0.08 7.64 0.08 12.91 0.08 6.58 0.08 19.18 0.08 38.43 0.08 20.84 0.08 9.48 0.08 6.29 0.08 8.06 0.08 47.64 0.08 13.64 0.08 14.73 0.08 40.46 0.08 31.17 0.08 10.37 0.08 23.78" opacity="0.52" style="animation-duration:4.666666666666667s;animation-delay:-0.11s"/>
+      <path class="drift" d="M247.35 0 A247.35 38.38 0 1 1 0 -38.38" stroke-width="1.38" stroke-dasharray="0.08 19.56 0.08 39.04 0.08 23.95 0.08 31.2 0.08 11.4 0.08 12.49 0.08 27.42 0.08 5.28 0.08 13.88 0.08 5.82 0.08 14.26 0.08 5.31 0.08 5.33 0.08 12.58 0.08 17.9 0.08 17.39 0.08 12.6 0.08 40.95 0.08 42.12" opacity="0.64" style="animation-duration:4.3076923076923075s;animation-delay:-3.88s"/>
+      <path class="drift" d="M264.34 0 A264.34 38.67 0 1 1 0 -38.67" stroke-width="1.21" stroke-dasharray="0.08 31.97 0.08 16.99 0.08 12.98 0.08 5.69 0.08 6.3 0.08 16.59 0.08 40.44 0.08 38.76 0.08 5.32 0.08 10.95 0.08 13.28 0.08 11.2 0.08 8.72 0.08 41.03 0.08 24.06 0.08 19.56 0.08 32.98 0.08 8.94 0.08 12.72" opacity="0.73" style="animation-duration:5.6s;animation-delay:-3.39s"/>
+      <path class="drift" d="M281.94 0 A281.94 40.24 0 1 1 0 -40.24" stroke-width="0.77" stroke-dasharray="0.08 29.25 0.08 5.85 0.08 13.09 0.08 8.02 0.08 11.55 0.08 17.44 0.08 9.13 0.08 20.48 0.08 6.16 0.08 4.94 0.08 5.16 0.08 36.91 0.08 36.52 0.08 34.63 0.08 27.64 0.08 20.39 0.08 36.32 0.08 30.05 0.08 4.95" opacity="0.82" style="animation-duration:7s;animation-delay:-5.59s"/>
+      <path class="drift" d="M254.07 0 A254.07 41.86 0 1 1 0 -41.86" stroke-width="0.63" stroke-dasharray="14.88 51.83 14.88 34.48 14.88 40.1 14.88 71.94 14.88 20.41 14.88 51.96" opacity="0.37" style="animation-duration:5.090909090909091s;animation-delay:-0.75s"/>
+      <path class="drift" d="M257.51 0 A257.51 43.42 0 1 1 0 -43.42" stroke-width="1.36" stroke-dasharray="0.08 12.71 0.08 12.66 0.08 36.88 0.08 12.48 0.08 17.98 0.08 16.56 0.08 26.14 0.08 9.92 0.08 37.08 0.08 28.42 0.08 9.46 0.08 16.93 0.08 11.4 0.08 30.18 0.08 12.68 0.08 35.83 0.08 8.96 0.08 11.57 0.08 10.64" opacity="0.59" style="animation-duration:8s;animation-delay:-6.33s"/>
+      <path class="drift" d="M254.52 0 A254.52 39.95 0 1 1 0 -39.95" stroke-width="0.76" stroke-dasharray="0.08 29.15 0.08 11.28 0.08 28.07 0.08 7.54 0.08 34.93 0.08 15.89 0.08 34.87 0.08 38.54 0.08 25 0.08 5.21 0.08 16.49 0.08 14.85 0.08 6.59 0.08 12.29 0.08 6.83 0.08 7.79 0.08 22.25 0.08 31.65 0.08 9.26" opacity="0.88" style="animation-duration:5.6s;animation-delay:-0.65s"/>
+      <path class="drift" d="M249.2 0 A249.2 38.97 0 1 1 0 -38.97" stroke-width="0.86" stroke-dasharray="0.08 39.28 0.08 41.01 0.08 8.48 0.08 30.43 0.08 24.22 0.08 27.74 0.08 38.47 0.08 6.26 0.08 11.92 0.08 7.48 0.08 6.65 0.08 4.54 0.08 32.13 0.08 7.89 0.08 4.99 0.08 37.71 0.08 11.89 0.08 6.53 0.08 10.86" opacity="0.4" style="animation-duration:7s;animation-delay:-1.67s"/>
+      <path class="drift" d="M241.91 0 A241.91 33.15 0 1 1 0 -33.15" stroke-width="1.17" stroke-dasharray="0.08 7.06 0.08 16.87 0.08 8.6 0.08 10.5 0.08 25.46 0.08 11.25 0.08 8.1 0.08 15.45 0.08 27.6 0.08 9.69 0.08 41.46 0.08 13.46 0.08 43.19 0.08 8.91 0.08 25.24 0.08 8.21 0.08 13.06 0.08 37.05 0.08 27.32" opacity="0.34" style="animation-duration:9.333333333333334s;animation-delay:-7.49s"/>
+      <path class="drift" d="M269.66 0 A269.66 37.02 0 1 1 0 -37.02" stroke-width="0.73" stroke-dasharray="0.08 6.85 0.08 7.96 0.08 15.95 0.08 16.96 0.08 39.26 0.08 51.05 0.08 7.12 0.08 48.47 0.08 18.61 0.08 18.48 0.08 8.14 0.08 7.86 0.08 10.03 0.08 30.17 0.08 14.26 0.08 7.83 0.08 21.01 0.08 12.22 0.08 16.25" opacity="0.47" style="animation-duration:7s;animation-delay:-5.52s"/>
+      <path class="drift" d="M252.44 0 A252.44 40.11 0 1 1 0 -40.11" stroke-width="1.15" stroke-dasharray="0.08 35.96 0.08 5.86 0.08 22.21 0.08 4.98 0.08 28.84 0.08 6.99 0.08 43.54 0.08 8.24 0.08 14.27 0.08 9.03 0.08 16.78 0.08 4.79 0.08 18.73 0.08 10.06 0.08 13.99 0.08 33.93 0.08 38.74 0.08 6.57 0.08 34.97" opacity="0.29" style="animation-duration:8s;animation-delay:-7.77s"/>
+      <path class="drift" d="M259.85 0 A259.85 34.93 0 1 1 0 -34.93" stroke-width="0.42" stroke-dasharray="5.97 17.7 5.97 27.92 5.97 114.1 5.97 19.06 5.97 69.17 5.97 76.23" opacity="0.51" style="animation-duration:5.6s;animation-delay:-4.1s"/>
+      <path class="drift" d="M237.26 0 A237.26 29.71 0 1 1 0 -29.71" stroke-width="1.89" stroke-dasharray="0.08 23.41 0.08 19.44 0.08 29 0.08 42.81 0.08 56.69 0.08 33.76 0.08 61.07 0.08 67.53 0.08 25.57" opacity="0.8" style="animation-duration:8s;animation-delay:-1.12s"/>
+      <path class="drift" d="M281.85 0 A281.85 43.44 0 1 1 0 -43.44" stroke-width="1.68" stroke-dasharray="0.08 18.38 0.08 31.65 0.08 29.79 0.08 72.66 0.08 60.86 0.08 20.31 0.08 24.32 0.08 48.6 0.08 52.71" opacity="0.93" style="animation-duration:4.666666666666667s;animation-delay:-0.7s"/>
+      <path class="drift" d="M254.71 0 A254.71 33.67 0 1 1 0 -33.67" stroke-width="0.8" stroke-dasharray="0.08 60.92 0.08 35.79 0.08 17.27 0.08 71.53 0.08 30.35 0.08 13.61 0.08 20.51 0.08 66.67 0.08 42.63" opacity="0.89" style="animation-duration:4.666666666666667s;animation-delay:-1.1s"/>
+      <path class="drift" d="M270.23 0 A270.23 40.26 0 1 1 0 -40.26" stroke-width="1.43" stroke-dasharray="0.08 28.68 0.08 60.82 0.08 57.62 0.08 18.73 0.08 22.69 0.08 12.34 0.08 10.6 0.08 77.72 0.08 70.08" opacity="0.83" style="animation-duration:7s;animation-delay:-5.93s"/>
+      <path class="drift" d="M222.01 0 A222.01 21.03 0 1 1 0 -21.03" stroke-width="0.96" stroke-dasharray="0.08 40.45 0.08 35.91 0.08 24.83 0.08 95.65 0.08 15.23 0.08 12.61 0.08 45.71 0.08 10.96 0.08 77.93" opacity="0.68" style="animation-duration:6.222222222222222s;animation-delay:-4.29s"/>
+      <path class="drift" d="M263.99 0 A263.99 33.63 0 1 1 0 -33.63" stroke-width="0.67" stroke-dasharray="0.08 71.83 0.08 20.34 0.08 41.8 0.08 19 0.08 52.28 0.08 39.93 0.08 22.77 0.08 20.31 0.08 71.02" opacity="0.6" style="animation-duration:4.666666666666667s;animation-delay:-0.11s"/>
+      <path class="drift" d="M244.36 0 A244.36 30.72 0 1 1 0 -30.72" stroke-width="0.56" stroke-dasharray="16.48 45.52 16.48 19.33 16.48 16.23 16.48 70.55 16.48 95.91 16.48 13.58" opacity="0.62" style="animation-duration:5.090909090909091s;animation-delay:-3.71s"/>
+      <path class="drift" d="M249.63 0 A249.63 33.64 0 1 1 0 -33.64" stroke-width="1.38" stroke-dasharray="0.08 56.1 0.08 52.82 0.08 12.55 0.08 13.36 0.08 10.49 0.08 14.51 0.08 64.8 0.08 53.67 0.08 80.98" opacity="0.71" style="animation-duration:7s;animation-delay:-0.03s"/>
+      <path class="drift" d="M235.35 0 A235.35 22.41 0 1 1 0 -22.41" stroke-width="0.6" stroke-dasharray="0.08 31.23 0.08 39.86 0.08 11.39 0.08 33.31 0.08 51.94 0.08 98.06 0.08 66.04 0.08 16.05 0.08 11.4" opacity="0.51" style="animation-duration:4.3076923076923075s;animation-delay:-0.83s"/>
+      <path class="drift" d="M265.06 0 A265.06 37.98 0 1 1 0 -37.98" stroke-width="1.11" stroke-dasharray="0.08 63.22 0.08 43.44 0.08 13.53 0.08 12.29 0.08 72.85 0.08 105.76 0.08 19.95 0.08 16.02 0.08 12.22" opacity="0.94" style="animation-duration:9.333333333333334s;animation-delay:-2.68s"/>
+      <path class="drift" d="M266.71 0 A266.71 41.2 0 1 1 0 -41.2" stroke-width="1.56" stroke-dasharray="0.08 52.3 0.08 14.61 0.08 123.15 0.08 17.09 0.08 14.49 0.08 59.99 0.08 13.68 0.08 44.26 0.08 19.71" opacity="0.88" style="animation-duration:9.333333333333334s;animation-delay:-0.93s"/>
+      <path class="drift" d="M270.03 0 A270.03 34.47 0 1 1 0 -34.47" stroke-width="1.39" stroke-dasharray="0.08 60.76 0.08 23.68 0.08 16.4 0.08 68.06 0.08 22.84 0.08 36.89 0.08 27.84 0.08 30.86 0.08 71.95" opacity="0.7" style="animation-duration:4.666666666666667s;animation-delay:-0.13s"/>
+      <path class="drift" d="M277.5 0 A277.5 38.07 0 1 1 0 -38.07" stroke-width="0.81" stroke-dasharray="0.08 61.82 0.08 73.62 0.08 73.68 0.08 21.42 0.08 30.85 0.08 40.83 0.08 8.77 0.08 17.45 0.08 30.84" opacity="0.85" style="animation-duration:8s;animation-delay:-2.03s"/>
+      <path class="drift" d="M284.06 0 A284.06 48.92 0 1 1 0 -48.92" stroke-width="0.64" stroke-dasharray="14.83 50.19 14.83 22.51 14.83 31.17 14.83 35.38 14.83 18.65 14.83 113.12" opacity="0.92" style="animation-duration:4s;animation-delay:-3.74s"/>
+      <path class="drift" d="M279.21 0 A279.21 52.25 0 1 1 0 -52.25" stroke-width="1.5" stroke-dasharray="0.08 40.68 0.08 100.07 0.08 15.44 0.08 79.69 0.08 26.53 0.08 16.32 0.08 26.44 0.08 38.39 0.08 15.72" opacity="0.51" style="animation-duration:4.666666666666667s;animation-delay:-0.19s"/>
+      <path class="drift" d="M258.07 0 A258.07 42.74 0 1 1 0 -42.74" stroke-width="1.65" stroke-dasharray="0.08 79.9 0.08 44.95 0.08 17.58 0.08 41.73 0.08 104.1 0.08 12.1 0.08 18.74 0.08 14.78 0.08 25.4" opacity="0.76" style="animation-duration:4.666666666666667s;animation-delay:-1.22s"/>
+      <path class="drift" d="M252.33 0 A252.33 30.43 0 1 1 0 -30.43" stroke-width="1.67" stroke-dasharray="0.08 65.36 0.08 15.51 0.08 31.5 0.08 40.35 0.08 12.54 0.08 86.77 0.08 76.65 0.08 11.9 0.08 18.7" opacity="0.94" style="animation-duration:8s;animation-delay:-4.97s"/>
+      <path class="drift" d="M254.67 0 A254.67 25.52 0 1 1 0 -25.52" stroke-width="1.68" stroke-dasharray="0.08 70.04 0.08 62.66 0.08 61.51 0.08 26.83 0.08 7.87 0.08 18.6 0.08 14.96 0.08 39.05 0.08 57.76" opacity="0.57" style="animation-duration:8s;animation-delay:-4.25s"/>
+      <path class="drift" d="M240.54 0 A240.54 24.42 0 1 1 0 -24.42" stroke-width="0.92" stroke-dasharray="0.08 13.62 0.08 69.97 0.08 15.73 0.08 98.01 0.08 27.54 0.08 43.12 0.08 39.04 0.08 23.71 0.08 28.54" opacity="0.34" style="animation-duration:7s;animation-delay:-3.84s"/>
+      <path class="drift" d="M271.18 0 A271.18 44.38 0 1 1 0 -44.38" stroke-width="1.3" stroke-dasharray="0.08 82.52 0.08 79.56 0.08 11.9 0.08 11.99 0.08 18.41 0.08 86.15 0.08 10.77 0.08 35.06 0.08 22.92" opacity="0.68" style="animation-duration:8s;animation-delay:-0.23s"/>
+      <path class="drift" d="M257.7 0 A257.7 28.36 0 1 1 0 -28.36" stroke-width="0.48" stroke-dasharray="4.04 13.96 4.04 57.23 4.04 98.53 4.04 16.29 4.04 35.76 4.04 113.99" opacity="0.64" style="animation-duration:4.666666666666667s;animation-delay:-2.22s"/>
+      <path class="drift" d="M261.13 0 A261.13 48.04 0 1 1 0 -48.04" stroke-width="1.3" stroke-dasharray="0.08 67.58 0.08 26.07 0.08 10.34 0.08 58.46 0.08 67.76 0.08 8.22 0.08 48.75 0.08 40.32 0.08 31.78" opacity="0.76" style="animation-duration:4s;animation-delay:-1.28s"/>
+      <path class="drift" d="M256.06 0 A256.06 40.55 0 1 1 0 -40.55" stroke-width="0.98" stroke-dasharray="0.08 18.59 0.08 42.05 0.08 23.94 0.08 17.46 0.08 138.7 0.08 28.57 0.08 15.57 0.08 42.43 0.08 31.97" opacity="0.64" style="animation-duration:4s;animation-delay:-2.89s"/>
+      <path class="drift" d="M240.74 0 A240.74 34.18 0 1 1 0 -34.18" stroke-width="1.36" stroke-dasharray="0.08 101.96 0.08 53.48 0.08 72.61 0.08 33.09 0.08 18.96 0.08 14.97 0.08 25.26 0.08 17.78 0.08 21.17" opacity="0.74" style="animation-duration:4.3076923076923075s;animation-delay:-4.11s"/>
+      <path class="drift" d="M255 0 A255 42.75 0 1 1 0 -42.75" stroke-width="1.86" stroke-dasharray="0.08 16.11 0.08 31.49 0.08 60.88 0.08 11.56 0.08 26.92 0.08 17.86 0.08 92.88 0.08 17.32 0.08 84.26" opacity="0.51" style="animation-duration:4.3076923076923075s;animation-delay:-4.08s"/>
+      <path class="drift" d="M277.81 0 A277.81 42.24 0 1 1 0 -42.24" stroke-width="0.76" stroke-dasharray="0.08 85.61 0.08 19.55 0.08 71.59 0.08 13.03 0.08 24.21 0.08 20.83 0.08 24.06 0.08 49.53 0.08 50.87" opacity="0.59" style="animation-duration:5.6s;animation-delay:-3.82s"/>
+          <path class="echo" d="M264 0 A264 39 0 1 1 0 -39" stroke-width="1.6" stroke-dasharray="64 740"/>
+          <path class="echo" d="M261 0 A261 38 0 1 1 0 -38" stroke-width=".85" stroke-dasharray="29 740" style="animation-delay:-2.03s"/>
+        </g>
+      </g>
+      <g transform="translate(211 23.44)">
+        <g class="sail">
+          <g transform="rotate(22)">
+            <g class="shimmer">
+              <circle r="99" fill="url(#air)" opacity=".83"/>
+              <circle r="49" fill="url(#spark)"/>
+              <ellipse rx="1.1" ry="79" fill="url(#spark)"/>
+              <ellipse rx="66" ry="1" fill="url(#spark)"/>
             </g>
-          </g>
-
-          <!-- HERO CENTERPIECE: Sculpted 3D Faceted Obsidian Eclipse 4-Point Star (82px tall) -->
-          <g transform="rotate(6)">
-            <!-- Wide breathing moonlight aura -->
-            <circle cx="0" cy="0" r="78" fill="url(#eclipse-aura)" class="corona-ring"/>
-
-            <!-- Anamorphic optical starlight cross-flare -->
-            <g class="lens-flare">
-              <rect x="-68" y="-0.65" width="136" height="1.3" fill="url(#flare-h)"/>
-              <rect x="-0.65" y="-64" width="1.3" height="128" fill="url(#flare-v)"/>
-            </g>
-
-            <!-- Eclipsing corona light leaking fiercely behind the black star -->
-            <g class="corona-ring">
-              <path d="M 0 -43 C 3.8 -15.4 13.0 -3.8 36.0 0 C 13.0 3.8 3.8 15.4 0 43 C -3.8 15.4 -13.0 3.8 -36.0 0 C -13.0 -3.8 -3.8 -15.4 0 -43 Z" fill="#FFFFFF" fill-opacity="0.72" filter="url(#corona-glow)"/>
-            </g>
-
-            <!-- Solid 3D faceted obsidian crystal body -->
-            <g class="star-crystal">
-              <!-- Outer pitch-black silhouette -->
-              <path d="M 0 -41 C 3.4 -14.6 12.2 -3.4 34 0 C 12.2 3.4 3.4 14.6 0 41 C -3.4 14.6 -12.2 3.4 -34 0 C -12.2 -3.4 -3.4 -14.6 0 -41 Z" fill="#050608"/>
-              <!-- 4 sculptural crystal facets meeting at center spine -->
-              <path d="M 0 0 L 0 -41 C -3.4 -14.6 -12.2 -3.4 -34 0 Z" fill="url(#facet-tl)"/>
-              <path d="M 0 0 L 0 -41 C 3.4 -14.6 12.2 -3.4 34 0 Z" fill="url(#facet-tr)"/>
-              <path d="M 0 0 L 0 41 C -3.4 14.6 -12.2 3.4 -34 0 Z" fill="url(#facet-bl)"/>
-              <path d="M 0 0 L 0 41 C 3.4 14.6 12.2 3.4 34 0 Z" fill="url(#facet-br)"/>
-              <!-- Whisper-thin internal crystal ridge sheen -->
-              <path d="M 0 -37 L 0 37 M -30 0 L 30 0" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="0.6"/>
-              <!-- Crisp directional silver-white eclipse rim -->
-              <path d="M 0 -41 C 3.4 -14.6 12.2 -3.4 34 0 C 12.2 3.4 3.4 14.6 0 41 C -3.4 14.6 -12.2 3.4 -34 0 C -12.2 -3.4 -3.4 -14.6 0 -41 Z" fill="none" stroke="url(#obsidian-rim)" stroke-width="1.35" stroke-linejoin="round"/>
-            </g>
+            <path d="M0 -46 C3 -11 7 -4 36 0 C7 4 3 11 0 46 C-3 11 -7 4 -36 0 C-7 -4 -3 -11 0 -46Z" fill="#fff" filter="url(#soft)" opacity=".86"/>
+            <path d="M0 -46 C3 -11 7 -4 36 0 C7 4 3 11 0 46 C-3 11 -7 4 -36 0 C-7 -4 -3 -11 0 -46Z" fill="#fff"/>
+            <path d="M0 -39 C3 -10 7 -4 28 0 C-2 0 0 -5 0 -39Z M0 39 C-3 10 -7 4 -28 0 C2 0 0 5 0 39Z" fill="url(#silver)"/>
           </g>
         </g>
       </g>
     </g>
+    <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+      <text x="43" y="174" font-size="26" font-weight="500" fill="#f6f7fa" letter-spacing=".15">lazy-jig</text>
+      <text x="45" y="199" font-size="13" fill="#a6abb3" letter-spacing="3">行行</text>
+    </g>
   </g>
-
-  <!-- Bottom-left ultra-restrained poster signature: ID + Chinese name only -->
-  <text x="44" y="176" class="f-mono" font-size="25" font-weight="600" fill="#F3F5FA" letter-spacing="-0.6">lazy-jig</text>
-  <text x="45" y="199" class="f-sans" font-size="13" fill="#8B92A0" letter-spacing="1.6">行行</text>
+  <rect x=".5" y=".5" width="859" height="239" rx="17.5" stroke="#000" stroke-opacity=".35"/>
 </svg>
