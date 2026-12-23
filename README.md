@@ -12,6 +12,16 @@
 
 <!-- PROJECTS:START -->
 <p align="center">
+  <a href="https://github.com/lazy-jig/agy-glass-hud">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/repos/agy-glass-hud-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/repos/agy-glass-hud-light.svg" />
+      <img alt="agy-glass-hud" src="./assets/repos/agy-glass-hud-light.svg" width="100%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
   <a href="https://github.com/lazy-jig/gif-lite">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/repos/gif-lite-dark.svg" />
